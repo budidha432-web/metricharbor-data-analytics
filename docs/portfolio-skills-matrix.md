@@ -1,24 +1,28 @@
 # MetricHarbor | Portfolio Skills & Evidence Map
 
-This map separates portfolio coverage from verified professional experience. A topic appears here because it is documented or demonstrated in this repository—not because it proves production experience.
+This map describes artefacts present in this repository. It does not certify professional proficiency or prove production experience.
 
-| Capability | What the portfolio covers | Evidence |
+| Capability | Included evidence | Evidence level / boundary |
 |---|---|---|
-| Business analysis | Requirements, user stories, acceptance criteria, UAT | [Business Analysis](../projects/business-analysis/README.md) |
-| SQL | Joins, CTEs, windows, profiling, dedupe, reconciliation | [SQL Analytics](../projects/sql-analytics/README.md) |
-| Power BI | KPI measures, semantic model and dashboard guide | [Sales Performance](../projects/sales-performance/README.md) |
-| Tableau | Calculated fields, worksheets and dashboard guide | [Sales Performance](../projects/sales-performance/tableau_guide.md) |
-| Snowflake | DDL, type conversion, quality checks, MERGE | [Cloud Data & BI](../projects/cloud-data-bi/README.md) |
-| AWS S3 concepts | Landing zone, file arrival, access and lineage | [Cloud Data & BI](../projects/cloud-data-bi/README.md) |
-| ETL/ELT | Raw/staging/curated layers, quarantine, audit | [Cloud Data & BI](../projects/cloud-data-bi/README.md) |
-| Python/pandas | Data profiling and cleaning workflow | [Python Analytics](../projects/python-analytics/README.md) |
-| AI-assisted analytics | Use cases, validation and responsible use | [AI Analytics](../projects/ai-analytics/README.md) |
-| Domain analytics | Retail, healthcare operations, supply chain, finance, HR, marketing | Project case studies |
+| Business analysis | Requirement lifecycle, user story, KPI definition, source mapping and UAT examples | Documentation and worked templates |
+| SQL | Snowflake-oriented profiling, aggregation, target comparison, windows, deduplication and reconciliation patterns | SQL source files included; scripts are not represented as executed against a live warehouse |
+| Power BI | DAX measures and a step-by-step semantic model/report guide | No native PBIX file is included |
+| Tableau | Calculated-field and dashboard build guide | No native TWB/TWBX workbook is included |
+| Snowflake | Reference DDL, transformation/MERGE SQL, batch checks and operations runbook | Reference implementation only; no connected account or live deployment |
+| AWS S3 | Landing-zone and storage-integration architecture concepts | Design documentation only; no AWS resources deployed |
+| ETL/ELT | Raw/staging/curated layer design, quarantine, lineage and reconciliation | Reference design and SQL artefacts |
+| Python/pandas | Runnable sales analysis, input validation, rejection reasons and unit tests | Implemented locally in the repository; CI workflow included |
+| AI-assisted analytics | Use-case register, evaluation criteria and human-review guardrails | Conceptual guidance; no AI application deployed |
+| Domain analytics | Retail, healthcare operations, supply chain, finance, HR and marketing KPI briefs | Domain design briefs, not fully implemented dashboards |
 
 ## Evidence labels
-- **Implemented in repository:** source files, SQL, documentation or runnable code are present.
-- **Reference design:** architecture and sample implementation are provided, but no cloud deployment is claimed.
-- **Learning focus:** topic is documented as a capability to develop; it is not proof of employment or production use.
 
-## Interview rule
-Describe what you personally built, tested and can explain. Do not describe synthetic scenarios as client projects or production implementations.
+- **Runnable / tested:** code is present and a test or execution path is documented. The Python analysis is covered by unit tests and a GitHub Actions workflow.
+- **Source artefact included:** SQL, DAX, mapping or other source files are present. Presence alone does not imply execution in a live platform.
+- **Reference design:** architecture and implementation examples are provided, but no live cloud deployment is claimed.
+- **Build guide:** instructions and calculations are documented, but the native BI workbook is not included.
+- **Domain brief:** business questions, KPI definitions and model considerations are documented; no end-to-end dashboard is claimed.
+
+## Interview guidance
+
+Describe the actual files, assumptions, validation rules and limitations. Call synthetic scenarios portfolio exercises. Do not describe them as client projects, employer deliverables, production implementations or measured business impact.
