@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+<title id="title">Retail analytics sample dashboard preview</title><desc id="desc">Synthetic retail sales and category gross margin comparison.</desc>
+<rect width="960" height="420" rx="18" fill="#101827"/><text x="40" y="52" fill="#fff" font-family="Arial" font-size="27" font-weight="700">Retail Analytics | Sample Preview</text><text x="40" y="82" fill="#9fb0c8" font-family="Arial" font-size="15">12 synthetic transaction lines · currency unspecified</text>
+<g font-family="Arial"><g fill="#1e2c40"><rect x="40" y="112" width="270" height="100" rx="12"/><rect x="345" y="112" width="270" height="100" rx="12"/><rect x="650" y="112" width="270" height="100" rx="12"/></g><g fill="#9fb0c8" font-size="15"><text x="64" y="145">NET SALES</text><text x="369" y="145">GROSS PROFIT</text><text x="674" y="145">GROSS MARGIN</text></g><g fill="#fff" font-size="32" font-weight="700"><text x="64" y="190">4,095</text><text x="369" y="190">1,458</text><text x="674" y="190">35.60%</text></g>
+<text x="48" y="260" fill="#fff" font-size="18" font-weight="700">Category net sales and gross margin</text>
+<g fill="#9fb0c8" font-size="15"><text x="48" y="310">Electronics</text><text x="48" y="365">Home</text></g>
+<g fill="#24364d"><rect x="170" y="290" width="570" height="26" rx="5"/><rect x="170" y="345" width="570" height="26" rx="5"/></g>
+<g fill="#56a6e8"><rect x="170" y="290" width="570" height="26" rx="5"/><rect x="170" y="345" width="178" height="26" rx="5"/></g>
+<g fill="#fff" font-size="15"><text x="765" y="310">3,120 · 31.09% margin</text><text x="365" y="365">975 · 50.05% margin</text></g>
+<text x="48" y="402" fill="#9fb0c8" font-size="13">Generated visual summary of synthetic CSV calculations; not a screenshot of a Power BI or Tableau report.</text></g></svg>
