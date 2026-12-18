@@ -1,86 +1,236 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Illustrative regional sales KPI dashboard demo from the MetricHarbor analytics portfolio.">
-<title>Sales KPI Dashboard Demo | MetricHarbor</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive sales performance demo calculated from the MetricHarbor synthetic CSV dataset.">
+<title>Sales Performance Demo | MetricHarbor</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.wrap{max-width:1000px;margin:35px auto;padding:0 20px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.wrap{max-width:1040px;margin:32px auto;padding:0 20px}
+.topline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:20px 0}
 .kpi,.panel{background:#141d33;border:1px solid #2b3a55;border-radius:14px;padding:18px}
-.kpi strong{display:block;font-size:1.8rem;color:#78d6c6}
-.panel{margin-top:18px}
-.bar{height:12px;background:#26334a;border-radius:20px;margin:8px 0 16px;overflow:hidden}
-.bar i{display:block;height:100%;background:#78d6c6}
-label{display:inline-flex;gap:10px;align-items:center;margin:14px 0}
-select{background:#141d33;color:#edf3ff;border:1px solid #53627b;border-radius:8px;padding:8px}
+.kpi span{display:block;color:#aab6ce;font-size:.9rem}
+.kpi strong{display:block;font-size:1.7rem;color:#78d6c6;margin-top:5px}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.panel{margin:0 0 16px}
+.bar-row{margin:13px 0}
+.bar-label{display:flex;justify-content:space-between;gap:10px;font-size:.93rem}
+.bar{height:10px;background:#26334a;border-radius:20px;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:#78d6c6;border-radius:20px}
+select{background:#141d33;color:#edf3ff;border:1px solid #53627b;border-radius:8px;padding:9px}
 .note{color:#aab6ce;font-size:.9rem}
+.status{padding:12px 14px;border-radius:10px;background:#141d33;color:#aab6ce}
+.status.error{border:1px solid #a55;color:#ffd0d0}
+a{color:#78d6c6}
 </style>
 </head>
 <body>
 <div class="wrap">
-<a href="index.html">← Portfolio home</a>
-<p class="tag">ILLUSTRATIVE INTERACTIVE CONCEPT</p>
-<h1>Sales performance dashboard</h1>
-<p class="lead">Fictional sample figures for demonstration only. This browser demo is not a native Power BI or Tableau file.</p>
-<label for="region">Select region:
-<select id="region">
-<option value="all">All regions</option>
-<option value="north">North</option>
-<option value="south">South</option>
-<option value="west">West</option>
-</select>
-</label>
-<div class="kpis">
-<div class="kpi">Revenue<strong id="revenue">₹48.6L</strong></div>
-<div class="kpi">Orders<strong id="orders">3,240</strong></div>
-<div class="kpi">Gross margin<strong id="margin">28.4%</strong></div>
-<div class="kpi">Target achievement<strong id="target">96%</strong></div>
-</div>
-<div class="panel">
-<h2>Revenue by category</h2>
-<div id="category-bars" aria-live="polite">
-<p>Electronics · ₹18.2L</p><div class="bar"><i style="width:100%"></i></div>
-<p>Home &amp; Living · ₹14.1L</p><div class="bar"><i style="width:77.5%"></i></div>
-<p>Fashion · ₹10.4L</p><div class="bar"><i style="width:57.1%"></i></div>
-<p>Other · ₹5.9L</p><div class="bar"><i style="width:32.4%"></i></div>
-</div>
-<p class="note">Category values update with the selected region. Amounts are illustrative.</p>
-</div>
-<div class="panel">
-<h2>Business observations</h2>
-<ul id="observations" aria-live="polite">
-<li>Electronics is the largest sample revenue category.</li>
-<li>Overall target achievement is below 100%.</li>
-<li>Choose a region to update the KPI and category views.</li>
-</ul>
-</div>
+  <div class="topline">
+    <a href="index.html">← MetricHarbor portfolio</a>
+    <span class="tag" style="margin:0">SYNTHETIC DATA · REPRODUCIBLE DEMO</span>
+  </div>
+  <h1 style="font-size:clamp(2rem,5vw,3.2rem);margin-top:22px">Sales performance</h1>
+  <p class="lead" style="font-size:1.05rem;margin:10px 0 18px">KPIs are calculated in the browser from the committed sales and target CSV files. This is a lightweight HTML demo, not a native Power BI or Tableau report.</p>
+  <label for="region">Region&nbsp;
+    <select id="region" disabled>
+      <option value="all">All regions</option>
+    </select>
+  </label>
+  <p id="status" class="status" role="status">Loading the sample CSV files…</p>
+  <section class="kpis" aria-label="Sales key performance indicators">
+    <div class="kpi"><span>Net sales (sample units)</span><strong id="net-sales">—</strong></div>
+    <div class="kpi"><span>Gross profit (sample units)</span><strong id="gross-profit">—</strong></div>
+    <div class="kpi"><span>Gross margin</span><strong id="gross-margin">—</strong></div>
+    <div class="kpi"><span>Active orders</span><strong id="active-orders">—</strong></div>
+    <div class="kpi"><span>Average order value</span><strong id="aov">—</strong></div>
+    <div class="kpi"><span>Target attainment</span><strong id="target-attainment">—</strong></div>
+  </section>
+  <div class="panels">
+    <section class="panel">
+      <h2>Net sales by category</h2>
+      <div id="category-bars"></div>
+    </section>
+    <section class="panel">
+      <h2>Monthly net sales</h2>
+      <div id="monthly-bars"></div>
+    </section>
+  </div>
+  <section class="panel">
+    <h2>Regional target performance</h2>
+    <div id="regional-bars"></div>
+    <p class="note">Actual sales and targets are compared at month + region grain. Target totals are not repeated across individual order lines.</p>
+  </section>
+  <section class="panel">
+    <h2>Data and calculation notes</h2>
+    <ul>
+      <li>Source: <a href="projects/sales-performance/sample_sales.csv">sample_sales.csv</a> and <a href="projects/sales-performance/sales_targets.csv">sales_targets.csv</a>.</li>
+      <li>All rows are synthetic; currency is unspecified, so amounts are shown as sample units.</li>
+      <li>Returned lines contribute zero net sales and gross profit.</li>
+      <li>Active orders count distinct orders with at least one non-returned line.</li>
+      <li>For full definitions and SQL/DAX logic, see the <a href="projects/sales-performance/README.md">Sales Performance case study</a>.</li>
+    </ul>
+  </section>
 </div>
 <script>
-const data = {
- all:{kpis:['₹48.6L','3,240','28.4%','96%'],categories:[['Electronics',18.2],['Home & Living',14.1],['Fashion',10.4],['Other',5.9]]},
- north:{kpis:['₹17.8L','1,180','29.1%','101%'],categories:[['Electronics',7.2],['Home & Living',4.8],['Fashion',3.5],['Other',2.3]]},
- south:{kpis:['₹15.2L','1,020','27.8%','93%'],categories:[['Electronics',5.5],['Home & Living',4.6],['Fashion',3.2],['Other',1.9]]},
- west:{kpis:['₹15.6L','1,040','28.2%','94%'],categories:[['Electronics',5.5],['Home & Living',4.7],['Fashion',3.7],['Other',1.7]]}
-};
-const region = document.getElementById('region');
-const ids = ['revenue','orders','margin','target'];
-function render(){
- const selected = data[region.value];
- selected.kpis.forEach((value,index)=>document.getElementById(ids[index]).textContent=value);
- const max = Math.max(...selected.categories.map(item=>item[1]));
- document.getElementById('category-bars').innerHTML = selected.categories.map(([name,value]) =>
-   '<p>'+name+' · ₹'+value.toFixed(1)+'L</p><div class="bar"><i style="width:'+(value/max*100).toFixed(1)+'%"></i></div>'
- ).join('');
- const top = selected.categories.reduce((a,b)=>a[1]>b[1]?a:b);
- const attainment = Number(selected.kpis[3].replace('%',''));
- document.getElementById('observations').innerHTML =
-   '<li>'+top[0]+' is the largest sample revenue category for this selection.</li>'+
-   '<li>Target achievement is '+(attainment>=100?'at or above':'below')+' 100%.</li>'+
-   '<li>All figures are fictional and intended to demonstrate dashboard interactions.</li>';
+const SALES_URL = "projects/sales-performance/sample_sales.csv";
+const TARGETS_URL = "projects/sales-performance/sales_targets.csv";
+const numberFormat = new Intl.NumberFormat("en-IN", {maximumFractionDigits: 2});
+const wholeFormat = new Intl.NumberFormat("en-IN", {maximumFractionDigits: 0});
+const percentFormat = new Intl.NumberFormat("en-IN", {style: "percent", maximumFractionDigits: 2});
+let salesRows = [];
+let targetRows = [];
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"' && quoted && text[i + 1] === '"') { field += '"'; i++; }
+    else if (ch === '"') quoted = !quoted;
+    else if (ch === "," && !quoted) { row.push(field); field = ""; }
+    else if ((ch === "\n" || ch === "\r") && !quoted) {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); field = "";
+      if (row.some(value => value !== "")) rows.push(row);
+      row = [];
+    } else field += ch;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  const headers = rows.shift();
+  return rows.map(values => Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""])));
 }
-region.addEventListener('change',render);
+function amount(value) { return numberFormat.format(value); }
+function percent(value) { return Number.isFinite(value) ? percentFormat.format(value) : "—"; }
+function makeBar(container, label, value, max, suffix = "") {
+  const wrapper = document.createElement("div");
+  wrapper.className = "bar-row";
+  const line = document.createElement("div");
+  line.className = "bar-label";
+  const name = document.createElement("span");
+  name.textContent = label;
+  const amountText = document.createElement("strong");
+  amountText.textContent = amount(value) + suffix;
+  line.append(name, amountText);
+  const track = document.createElement("div");
+  track.className = "bar";
+  const fill = document.createElement("i");
+  fill.style.width = (max > 0 ? Math.max(0, value / max * 100) : 0) + "%";
+  track.append(fill);
+  wrapper.append(line, track);
+  container.append(wrapper);
+}
+function calculate() {
+  const region = document.getElementById("region").value;
+  const rows = salesRows.filter(row => region === "all" || row.region === region);
+  const targets = targetRows.filter(row => region === "all" || row.region === region);
+  const active = rows.filter(row => !row.is_returned);
+  const netSales = active.reduce((sum, row) => sum + row.quantity * row.unit_price - row.discount_amount, 0);
+  const grossProfit = active.reduce((sum, row) => sum + row.quantity * (row.unit_price - row.unit_cost) - row.discount_amount, 0);
+  const orders = new Set(active.map(row => row.order_id)).size;
+  const targetTotal = targets.reduce((sum, row) => sum + row.sales_target, 0);
+  document.getElementById("net-sales").textContent = amount(netSales);
+  document.getElementById("gross-profit").textContent = amount(grossProfit);
+  document.getElementById("gross-margin").textContent = percent(netSales ? grossProfit / netSales : NaN);
+  document.getElementById("active-orders").textContent = wholeFormat.format(orders);
+  document.getElementById("aov").textContent = orders ? amount(netSales / orders) : "—";
+  document.getElementById("target-attainment").textContent = percent(targetTotal ? netSales / targetTotal : NaN);
+
+  const categories = new Map();
+  for (const row of active) {
+    const value = row.quantity * row.unit_price - row.discount_amount;
+    categories.set(row.product_category, (categories.get(row.product_category) || 0) + value);
+  }
+  const categoryContainer = document.getElementById("category-bars");
+  categoryContainer.replaceChildren();
+  const categoryValues = [...categories.entries()].sort((a,b) => b[1] - a[1]);
+  const categoryMax = Math.max(0, ...categoryValues.map(item => item[1]));
+  categoryValues.forEach(([name, value]) => makeBar(categoryContainer, name, value, categoryMax));
+
+  const months = new Map();
+  for (const row of active) {
+    const month = row.order_date.slice(0, 7);
+    months.set(month, (months.get(month) || 0) + row.quantity * row.unit_price - row.discount_amount);
+  }
+  const monthContainer = document.getElementById("monthly-bars");
+  monthContainer.replaceChildren();
+  const monthValues = [...months.entries()].sort((a,b) => a[0].localeCompare(b[0]));
+  const monthMax = Math.max(0, ...monthValues.map(item => item[1]));
+  monthValues.forEach(([month, value]) => makeBar(monthContainer, month, value, monthMax));
+
+  const regionTotals = new Map();
+  for (const row of active) {
+    const current = regionTotals.get(row.region) || 0;
+    regionTotals.set(row.region, current + row.quantity * row.unit_price - row.discount_amount);
+  }
+  const regionTargets = new Map();
+  for (const row of targets) regionTargets.set(row.region, (regionTargets.get(row.region) || 0) + row.sales_target);
+  const regionContainer = document.getElementById("regional-bars");
+  regionContainer.replaceChildren();
+  const names = [...new Set([...regionTotals.keys(), ...regionTargets.keys()])].sort();
+  names.forEach(name => {
+    const actual = regionTotals.get(name) || 0;
+    const target = regionTargets.get(name) || 0;
+    const wrapper = document.createElement("div");
+    wrapper.className = "bar-row";
+    const line = document.createElement("div");
+    line.className = "bar-label";
+    const label = document.createElement("span");
+    label.textContent = name + " · actual " + amount(actual) + " / target " + amount(target);
+    const achievement = document.createElement("strong");
+    achievement.textContent = percent(target ? actual / target : NaN);
+    line.append(label, achievement);
+    const track = document.createElement("div");
+    track.className = "bar";
+    const fill = document.createElement("i");
+    fill.style.width = (target ? Math.min(100, actual / target * 100) : 0) + "%";
+    track.append(fill);
+    wrapper.append(line, track);
+    regionContainer.append(wrapper);
+  });
+}
+async function init() {
+  const status = document.getElementById("status");
+  try {
+    const [salesResponse, targetResponse] = await Promise.all([fetch(SALES_URL), fetch(TARGETS_URL)]);
+    if (!salesResponse.ok || !targetResponse.ok) throw new Error("The sample CSV files could not be loaded.");
+    const [salesText, targetsText] = await Promise.all([salesResponse.text(), targetResponse.text()]);
+    salesRows = parseCsv(salesText).map(row => ({
+      ...row,
+      quantity: Number(row.quantity),
+      unit_price: Number(row.unit_price),
+      unit_cost: Number(row.unit_cost),
+      discount_amount: Number(row.discount_amount),
+      is_returned: ["true", "1", "yes"].includes(row.is_returned.trim().toLowerCase())
+    }));
+    targetRows = parseCsv(targetsText).map(row => ({
+      ...row, sales_target: Number(row.sales_target)
+    }));
+    if (!salesRows.length || !targetRows.length || salesRows.some(row =>
+      !row.order_line_id || !row.order_id || !row.order_date ||
+      !Number.isFinite(row.quantity) || !Number.isFinite(row.unit_price) ||
+      !Number.isFinite(row.unit_cost) || !Number.isFinite(row.discount_amount)
+    )) throw new Error("The sample files contain missing or invalid values.");
+    const regions = [...new Set(salesRows.map(row => row.region))].sort();
+    const select = document.getElementById("region");
+    regions.forEach(region => {
+      const option = document.createElement("option");
+      option.value = region;
+      option.textContent = region;
+      select.append(option);
+    });
+    select.disabled = false;
+    select.addEventListener("change", calculate);
+    calculate();
+    status.textContent = "Loaded " + salesRows.length + " synthetic order lines and " + targetRows.length + " monthly regional targets.";
+  } catch (error) {
+    status.className = "status error";
+    status.textContent = error.message + " Open this page through a web server or GitHub Pages; browsers block CSV fetch from file:// URLs.";
+  }
+}
+init();
 </script>
 </body>
 </html>
