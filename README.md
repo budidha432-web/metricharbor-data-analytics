@@ -18,6 +18,42 @@
 ## BI dashboard gallery
 
 Browse all six Power BI-style and Tableau-style dashboard design previews in the [BI Dashboard Gallery](DASHBOARD_GALLERY.md). It covers Sales Performance, SLA & Operations, and Retail Analytics, with links to each project's source measures and build documentation. These are generated design previews, not native-tool screenshots or PBIX/TWBX workbooks.
+## Dashboard screenshot gallery
+
+These six portfolio visuals are generated dashboard design previews based on the synthetic datasets. They are provided as visual evidence of the intended Power BI and Tableau report layouts; they are **not captured from the Power BI or Tableau desktop applications**.
+
+### Sales Performance
+
+**Power BI**
+
+![Sales Performance Power BI dashboard preview](projects/sales-performance/assets/powerbi-dashboard-preview.svg)
+
+**Tableau**
+
+![Sales Performance Tableau dashboard preview](projects/sales-performance/assets/tableau-dashboard-preview.svg)
+
+### SLA & Operations
+
+**Power BI**
+
+![SLA Operations Power BI dashboard preview](projects/sla-operations-analytics/assets/powerbi-dashboard-preview.svg)
+
+**Tableau**
+
+![SLA Operations Tableau dashboard preview](projects/sla-operations-analytics/assets/tableau-dashboard-preview.svg)
+
+### Retail Analytics
+
+**Power BI**
+
+![Retail Analytics Power BI dashboard preview](projects/retail-analytics/assets/powerbi-dashboard-preview.svg)
+
+**Tableau**
+
+![Retail Analytics Tableau dashboard preview](projects/retail-analytics/assets/tableau-dashboard-preview.svg)
+
+[Open the full dashboard gallery](DASHBOARD_GALLERY.md). Native PBIX and TWB/TWBX files and genuine application-captured screenshots are not included yet.
+
 ## Evidence and implementation status
 
 | Capability | Included evidence | Honest status |
