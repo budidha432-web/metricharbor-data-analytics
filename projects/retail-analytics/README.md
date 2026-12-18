@@ -57,7 +57,7 @@ This is a generated visual summary of synthetic calculations, not a screenshot o
 
 ![Retail Tableau dashboard design preview](assets/tableau-dashboard-preview.svg)
 
-These are generated design previews based on the synthetic sample, not screenshots captured from Power BI Desktop or Tableau Desktop. No native PBIX or TWB/TWBX file is included.
+These are generated design previews based on the synthetic sample, not screenshots captured from Power BI Desktop or Tableau Desktop. An editable Tableau `.twb` workbook source is included: [tableau_workbook.twb](tableau_workbook.twb). Open it in Tableau Desktop/Public and verify the CSV connection. A native Power BI `.pbix` is not included.
 
 ## Dashboard design
 
