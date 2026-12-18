@@ -1,39 +1,69 @@
-# Budidha Dhanjanyaya Srinivas | Data & Business Intelligence Portfolio
+# MetricHarbor | Data, BI & Analytics Portfolio
 
-**Target roles:** Data Analyst · BI Analyst · Business Analyst · MIS Analyst · Power BI Developer · Tableau Developer · SQL / Reporting Analyst · Data Product Analyst · Operations Analyst
+**A practical portfolio by Budidha Dhanjanyaya Srinivas**  
+**Focus areas:** Data Analytics · Business Intelligence · Analytics Engineering · Data Products
 
-[GitHub Portfolio](https://github.com/budidha432-web/power-bi-portfolio) · [LinkedIn](https://linkedin.com/in/dhanjanyaya-srinivas-budidha-420b55321)
+[View this portfolio on GitHub](https://github.com/budidha432-web/power-bi-portfolio) · [LinkedIn](https://linkedin.com/in/dhananjaya-srinivas-budidha-420b55321)
 
-## About
-A practical portfolio of analytics case studies showing how business questions become requirements, KPI definitions, SQL analysis, data quality checks, dashboard concepts and recommendations.
+> Turning raw data into trusted metrics, useful dashboards and business decisions.
 
-## Skills represented
-- Analytics: exploratory analysis, trend analysis, segmentation, root-cause analysis and KPI design
-- BI: Power BI concepts, DAX measures, Tableau concepts, dashboard design and reporting
-- Data: SQL, data cleaning, joins, aggregations, validation and dimensional modelling
-- Business analysis: BRD, functional requirements, user stories, acceptance criteria and UAT
-- Data operations: source-to-target mapping, ETL/ELT, reconciliation, SLA monitoring and data quality
-- Tools: Excel/MIS, Python/pandas, Snowflake and cloud storage/warehouse concepts
+## Portfolio at a glance
 
-## Project library
-| Project | Business focus |
+MetricHarbor brings together analytics work across the full data-to-decision journey—not just one visualization tool.
+
+| Area | Technologies and practices |
 |---|---|
-| [Sales Performance](projects/sales-performance/README.md) | Revenue, margin, targets and regional performance |
-| [Healthcare Analytics](projects/healthcare-analytics/README.md) | Patient flow and service performance |
-| [Retail Analytics](projects/retail-analytics/README.md) | Product, store and customer trends |
+| Business intelligence | Power BI, Tableau, dashboard design, KPI storytelling |
+| Querying and databases | SQL, joins, CTEs, window functions, data validation, query tuning |
+| Cloud data platforms | Snowflake, AWS S3 concepts, warehouse modelling |
+| Data integration | ETL/ELT, source-to-target mapping, ingestion checks, reconciliation |
+| Analytics delivery | Requirements, metric definitions, business rules, UAT, stakeholder communication |
+| Data preparation | Excel, data cleaning, Python/pandas (where demonstrated in project files) |
+| Emerging capabilities | AI-assisted analytics, workflow automation, predictive analytics foundations |
+
+**How to read the skills list:** Tools are included as portfolio focus areas. Individual project files show the specific implementation and evidence; the portfolio does not imply that every listed tool has been used in a production environment.
+
+## Featured case studies
+
+| Project | Business problem and evidence |
+|---|---|
+| [Sales Performance](projects/sales-performance/README.md) | Revenue, gross margin, targets, regional and product performance |
+| [Healthcare Analytics](projects/healthcare-analytics/README.md) | Appointment utilization, waiting time, service performance and privacy-safe reporting |
+| [Retail Analytics](projects/retail-analytics/README.md) | Store, product and customer trends |
 | [Supply Chain Analytics](projects/supply-chain-analytics/README.md) | Inventory, delivery and supplier performance |
-| [Finance & MIS](projects/finance-mis/README.md) | Budget, actuals and variance reporting |
-| [HR Analytics](projects/hr-analytics/README.md) | Headcount, attrition and hiring |
+| [Finance & MIS](projects/finance-mis/README.md) | Budget-versus-actual and variance reporting |
+| [HR Analytics](projects/hr-analytics/README.md) | Headcount, attrition and hiring metrics |
 | [Marketing Analytics](projects/marketing-analytics/README.md) | Campaign funnel and channel ROI |
-| [Business Analysis](projects/business-analysis/README.md) | Requirements, user stories and UAT |
-| [Cloud Data & BI](projects/cloud-data-bi/README.md) | S3-to-warehouse pipeline and validation |
+| [Business Analysis](projects/business-analysis/README.md) | Business requirements, user stories, acceptance criteria and UAT |
+| [Cloud Data & BI](projects/cloud-data-bi/README.md) | S3-to-Snowflake-style ingestion, transformation and pipeline controls |
 
 ## Dashboard demonstration
-[Open the browser-based Sales KPI Demo](dashboard-demo.html). This is an illustrative web demo, not a native Power BI or Tableau project file.
 
-## Data integrity note
-All sample figures and datasets are synthetic or illustrative. They do not represent real employers, customers, patients or production systems. Native Power BI/Tableau files are not claimed unless explicitly included.
+[Open the interactive Sales KPI demo](dashboard-demo.html).
+
+This is a browser-based illustrative dashboard—not a native Power BI PBIX or Tableau workbook. Native dashboard files and screenshots should be added only when they are actually available.
+
+## How projects are structured
+
+Each case study should explain:
+1. Business context and the decision to support
+2. Source data, assumptions and data grain
+3. Data quality checks and transformation rules
+4. KPI definitions and SQL logic
+5. Dashboard design and interpretation
+6. Findings, recommendations and limitations
+
+## Data integrity and transparency
+
+- Sample metrics and datasets are synthetic or illustrative unless a project explicitly states otherwise.
+- No employer, customer, patient or production data is represented.
+- Do not interpret a project scenario as proof of production deployment.
+- Native Power BI/Tableau files are not claimed unless the actual files are included in the repository.
 
 ## Contact
-- LinkedIn: https://linkedin.com/in/dhanjanyaya-srinivas-budidha-420b55321
-- GitHub: https://github.com/budidha432-web/power-bi-portfolio
+
+- LinkedIn: https://linkedin.com/in/dhananjaya-srinivas-budidha-420b55321
+- GitHub: https://github.com/budidha432-web
+
+---
+*MetricHarbor is a portfolio brand. The GitHub repository URL remains unchanged for now.*
