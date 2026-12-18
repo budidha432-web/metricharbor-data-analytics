@@ -1,7 +1,10 @@
 # Cloud Pipeline Data Dictionary
 
 ## Grain
-One row per source transaction in the raw layer; one current accepted record per transaction business key in the curated fact. If the source is actually transaction-line grain, use a composite key such as transaction_id + line_id instead.
+
+- RAW: one row per source file row, identified by source file + source row number within a batch.
+- CURATED: one current accepted record per transaction business key.
+- If the source is actually transaction-line grain, use a composite business key such as transaction_id + line_id instead.
 
 | Field | Meaning | Type | Rule |
 |---|---|---|---|
@@ -14,10 +17,13 @@ One row per source transaction in the raw layer; one current accepted record per
 | unit_price | Price per unit | NUMBER(18,2) | Zero or greater |
 | discount_pct | Discount fraction | NUMBER(9,4) | 0 through 1 |
 | net_sales | Discounted transaction amount | NUMBER(18,2) | quantity × unit_price × (1 − discount_pct) |
-| source_file | Originating file | VARCHAR | Lineage |
+| source_file | Originating staged file key | VARCHAR | Required lineage; canonical file path |
+| source_row_number | Row position within source file | NUMBER | Required lineage and deterministic tie-breaker |
 | batch_id | Pipeline run identifier | VARCHAR | Mandatory audit key |
-| loaded_at | Warehouse ingestion time | TIMESTAMP | System-generated |
-| source_updated_at | Source update timestamp | TIMESTAMP | Used for deterministic latest-record selection |
+| loaded_at | Warehouse ingestion time | TIMESTAMP_NTZ | Captured during RAW load |
+| source_updated_at | Source update timestamp | TIMESTAMP_NTZ | Preferred latest-record ordering field |
+| source_loaded_at | Load timestamp of selected source row | TIMESTAMP_NTZ | Stored in curated for replay/version comparison |
 
 ## Open design decisions
-Confirm timezone, currency, tax treatment, returns/refunds, transaction grain, late-arriving updates, hard deletes and source-system precedence with business owners before production use.
+
+Confirm timezone, currency, tax treatment, returns/refunds, transaction grain, late-arriving updates, hard deletes and source-system precedence with business owners before production use. The SQL uses source timestamp, load time, file key and source row number as a technical ordering rule; replace it with an authoritative source sequence/version when one exists.
