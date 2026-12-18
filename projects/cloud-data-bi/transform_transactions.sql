@@ -89,7 +89,8 @@ WHEN MATCHED AND (
     COALESCE(s.source_updated_at, '1900-01-01'::TIMESTAMP_NTZ)
       = COALESCE(t.source_updated_at, '1900-01-01'::TIMESTAMP_NTZ)
     AND (
-      s.loaded_at > t.source_loaded_at
+      t.source_loaded_at IS NULL
+      OR s.loaded_at > t.source_loaded_at
       OR (
         s.loaded_at = t.source_loaded_at
         AND (
@@ -102,7 +103,6 @@ WHEN MATCHED AND (
       )
     )
   )
-  OR t.source_loaded_at IS NULL
 ) THEN UPDATE SET
   transaction_date=s.transaction_date, customer_id=s.customer_id,
   product_id=s.product_id, region=s.region, quantity=s.quantity,
