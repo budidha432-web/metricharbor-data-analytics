@@ -15,6 +15,9 @@
 - [SQL Analytics](projects/sql-analytics/README.md) — query patterns for joins, windows, deduplication, reconciliation and performance analysis.
 - [Python Analytics](projects/python-analytics/README.md) — runnable pandas analysis with unit tests and verified sample outputs.
 
+## BI dashboard gallery
+
+Browse all six Power BI-style and Tableau-style dashboard design previews in the [BI Dashboard Gallery](DASHBOARD_GALLERY.md). It covers Sales Performance, SLA & Operations, and Retail Analytics, with links to each project's source measures and build documentation. These are generated design previews, not native-tool screenshots or PBIX/TWBX workbooks.
 ## Evidence and implementation status
 
 | Capability | Included evidence | Honest status |
