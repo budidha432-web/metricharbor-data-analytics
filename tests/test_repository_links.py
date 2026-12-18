@@ -1,7 +1,6 @@
 """Check that local Markdown and HTML links point to files in this repository."""
 from html.parser import HTMLParser
 from pathlib import Path
-import re
 import unittest
 from urllib.parse import unquote, urlparse
 
@@ -28,11 +27,10 @@ class RepositoryLinkTests(unittest.TestCase):
     def test_markdown_local_links_resolve(self):
         failures = []
         for document in ROOT.rglob("*.md"):
-            if ".git" in document.parts:
-                continue
-            source = re.sub(r"```.*?```", "", document.read_text(encoding="utf-8"), flags=re.S)
-            for target in re.findall(r"!?[[^]]*\](([^)]+)\)", source):
-                target = target.strip().split()[0].strip("<>")
+            source = document.read_text(encoding="utf-8")
+            source = "\n".join(source.split("```")[::2])
+            for token in source.split("](")[1:]:
+                target = token.split(")", 1)[0].strip().split()[0].strip("<>")
                 if not target or is_external(target) or target.startswith("#"):
                     continue
                 path = unquote(target.split("#", 1)[0])
@@ -41,7 +39,7 @@ class RepositoryLinkTests(unittest.TestCase):
                 resolved = (document.parent / path).resolve()
                 if not resolved.exists():
                     failures.append(f"{document.relative_to(ROOT)} -> {target}")
-        self.assertEqual(failures, [], "Broken local Markdown links:\n" + "\n".join(failures))
+        self.assertEqual(failures, [], "Broken local Markdown links: " + "; ".join(failures))
 
     def test_html_local_links_resolve(self):
         failures = []
@@ -57,7 +55,7 @@ class RepositoryLinkTests(unittest.TestCase):
                 resolved = (document.parent / path).resolve()
                 if not resolved.exists():
                     failures.append(f"{document.relative_to(ROOT)} -> {target}")
-        self.assertEqual(failures, [], "Broken local HTML links:\n" + "\n".join(failures))
+        self.assertEqual(failures, [], "Broken local HTML links: " + "; ".join(failures))
 
 
 if __name__ == "__main__":
