@@ -2,7 +2,15 @@
 
 This gallery brings together six dashboard design previews for three independent synthetic-data case studies.
 
-> **Evidence note:** These are generated dashboard design previews, not screenshots captured from Power BI Desktop or Tableau Desktop, and not native PBIX, TWB or TWBX workbooks. Figures come from committed synthetic sample datasets and are illustrative.
+ > **Evidence note:** The images are generated dashboard design previews, not screenshots captured from Power BI Desktop or Tableau Desktop. Editable Tableau `.twb` workbook source files are included for each project (links below). Native Power BI `.pbix` files are not included. Figures come from committed synthetic sample datasets and are illustrative.
+
+## Editable Tableau workbooks
+
+- [Sales Performance workbook](projects/sales-performance/tableau_workbook.twb)
+- [SLA & Operations workbook](projects/sla-operations-analytics/tableau_workbook.twb)
+- [Retail Analytics workbook](projects/retail-analytics/tableau_workbook.twb)
+
+Open each `.twb` in Tableau Desktop/Public. The workbook references the CSV in the same project folder; if Tableau prompts for a file, browse to that CSV. Validate the connection and worksheets before presenting it as a finished report.
 
 ## Sales Performance Analysis
 
