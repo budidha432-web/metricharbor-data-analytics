@@ -27,7 +27,11 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run sales sample analysis
         run: python projects/python-analytics/analyze_sales.py
-      - name: Run SLA sample analysis
-        run: python projects/sla-operations-analytics/analyze_sla.py
-      - name: Run retail sample analysis
-        run: python projects/retail-analytics/analyze_retail.py
+      - name: Run SLA ticket and team analyses
+        run: |
+          python projects/sla-operations-analytics/analyze_sla.py
+          python projects/sla-operations-analytics/team_performance.py
+      - name: Run retail core and monthly trend analyses
+        run: |
+          python projects/retail-analytics/analyze_retail.py
+          python projects/retail-analytics/monthly_sales_trend.py
