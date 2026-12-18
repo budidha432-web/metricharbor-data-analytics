@@ -3,13 +3,13 @@
 **Project type:** Reproducible synthetic BI case study  
 **Business question:** What is driving sales, profitability and target performance across regions and product categories?
 
-## 1. Business context
+## Business context
 
 A fictional multi-region retailer needs a reliable view of sales performance to identify growth drivers, margin pressure and regional target gaps.
 
 **Data integrity:** The sales and target CSVs are synthetic. They are not employer, client or production data. Currency is intentionally unspecified; amounts are sample units.
 
-## 2. Business requirements
+## Business requirements
 
 - Report monthly net sales, gross profit and gross margin.
 - Compare actual sales against monthly regional targets.
@@ -18,10 +18,10 @@ A fictional multi-region retailer needs a reliable view of sales performance to 
 - Track active order volume and average order value.
 - Surface data-quality issues before publishing metrics.
 
-## 3. Dataset grain and business rules
+## Dataset grain and business rules
 
-- `sample_sales.csv`: one row per order line.
-- `sales_targets.csv`: one row per calendar month + region.
+- sample_sales.csv: one row per order line.
+- sales_targets.csv: one row per calendar month + region.
 - Net sales = quantity × unit price − line discount; returned lines contribute zero.
 - Gross profit = quantity × (unit price − unit cost) − line discount; returned lines contribute zero.
 - Active orders = distinct orders with at least one non-returned line.
@@ -32,9 +32,15 @@ A fictional multi-region retailer needs a reliable view of sales performance to 
 
 See [data dictionary](data_dictionary.md).
 
-## 4. Reproducible sample results
+## Three findings from the included sample
 
-The Python implementation and automated tests calculate the following from the committed synthetic CSVs:
+1. **Profitability:** Net sales of 91,700 and gross profit of 35,720 produce a gross margin of 38.95%.
+2. **Target comparison:** Sample net sales of 91,700 against monthly regional targets totalling 48,500 produce overall attainment of 189.07%. This is a sample arithmetic result, not a forecast or business-impact claim.
+3. **Returns and order activity:** One order line is returned; the sample has 22 active orders and an average order value of 4,168.18.
+
+These results are calculated from the included synthetic files; amounts are sample units, not a specified currency.
+
+## Reproducible sample results
 
 | Measure | Result |
 |---|---:|
@@ -49,9 +55,7 @@ The Python implementation and automated tests calculate the following from the c
 | Sum of monthly regional targets | 48,500.00 |
 | Overall target attainment | 189.07% |
 
-These are calculated outputs from the included sample, not market benchmarks or claims of business impact. Reproduce them using the [Python analysis](../python-analytics/README.md).
-
-## 5. Project artefacts
+## Project artefacts
 
 - [Synthetic sales data](sample_sales.csv)
 - [Monthly regional targets](sales_targets.csv)
@@ -61,24 +65,15 @@ These are calculated outputs from the included sample, not market benchmarks or 
 - [Tableau build guide](tableau_guide.md)
 - [Data dictionary](data_dictionary.md)
 
-## 6. Dashboard design
+## Dashboard design
 
-**Page 1 — Executive overview**
-- Net Sales, Gross Profit, Gross Margin %, Order Count, AOV and Target Attainment.
-- Monthly sales trend and target comparison.
-- Region and category contribution.
+**Page 1 — Executive overview:** Net Sales, Gross Profit, Gross Margin %, Order Count, AOV and Target Attainment; monthly sales trend and target comparison; region and category contribution.
 
-**Page 2 — Regional performance**
-- Sales and margin by region.
-- Actual versus target at month + region grain.
-- Monthly regional trend and variance.
+**Page 2 — Regional performance:** Sales and margin by region; actual versus target at month + region grain; monthly regional trend and variance.
 
-**Page 3 — Product performance**
-- Category and product ranking.
-- Sales versus gross margin scatter plot.
-- Products with high sales but weaker margin.
+**Page 3 — Product performance:** Category and product ranking; sales versus gross margin scatter plot; products with high sales but weaker margin.
 
-## 7. Analysis and QA approach
+## Analysis and QA approach
 
 1. Profile source row count, key uniqueness, nulls and numeric ranges.
 2. Validate the one-row-per-order-line grain.
@@ -88,7 +83,7 @@ These are calculated outputs from the included sample, not market benchmarks or 
 6. Reconcile SQL, Python and BI outputs using identical filters.
 7. Test missing, duplicate, invalid, zero and boundary values.
 
-## 8. Implementation status and limitations
+## Implementation status and limitations
 
 - Python analysis and unit tests are runnable and included.
 - SQL scripts are written for Snowflake but have not been executed against a live Snowflake account in this repository.
