@@ -68,6 +68,11 @@ CREATE TABLE IF NOT EXISTS METRICHARBOR_DEMO.CURATED.FACT_TRANSACTIONS (
   source_loaded_at TIMESTAMP_NTZ, curated_at TIMESTAMP_NTZ
 );
 
+ALTER TABLE METRICHARBOR_DEMO.CURATED.FACT_TRANSACTIONS
+  ADD COLUMN IF NOT EXISTS source_row_number NUMBER;
+ALTER TABLE METRICHARBOR_DEMO.CURATED.FACT_TRANSACTIONS
+  ADD COLUMN IF NOT EXISTS source_loaded_at TIMESTAMP_NTZ;
+
 MERGE INTO METRICHARBOR_DEMO.CURATED.FACT_TRANSACTIONS t
 USING (
   SELECT transaction_id, transaction_date, customer_id, product_id, region,
@@ -97,6 +102,7 @@ WHEN MATCHED AND (
       )
     )
   )
+  OR t.source_loaded_at IS NULL
 ) THEN UPDATE SET
   transaction_date=s.transaction_date, customer_id=s.customer_id,
   product_id=s.product_id, region=s.region, quantity=s.quantity,
