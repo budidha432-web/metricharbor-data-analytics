@@ -3,7 +3,7 @@
 **A practical portfolio by Budidha Dhanjanyaya Srinivas**  
 **Focus:** Data Analytics · Business Analysis · Business Intelligence · Analytics Engineering · Data Products
 
-[Open the portfolio website](https://budidha432-web.github.io/metricharbor-data-analytics/) · [View repository](https://github.com/budidha432-web/metricharbor-data-analytics) · [LinkedIn](https://linkedin.com/in/dhanjanyaya-srinivas-budidha-420b55321)
+[View repository](https://github.com/budidha432-web/metricharbor-data-analytics) · [LinkedIn](https://linkedin.com/in/dhanjanyaya-srinivas-budidha-420b55321)
 
 > Turning raw data into trusted metrics, useful dashboards and business decisions.
 
