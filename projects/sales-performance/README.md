@@ -82,7 +82,7 @@ The following visual assets document the intended report layouts for both BI too
 - [Open Tableau dashboard preview](assets/tableau-dashboard-preview.svg)
 - [Tableau build guide](tableau_guide.md)
 
-**Native file status:** A PBIX Power BI file and a TWB/TWBX Tableau workbook have not been created or validated yet. Do not describe these previews as deployed dashboards or native-tool screenshots.
+**Native workbook:** [Open the editable Tableau workbook](tableau_workbook.twb). It is a generated `.twb` workbook source connected to the adjacent synthetic CSV; open it in Tableau Desktop/Public and verify the connection and views. A native Power BI `.pbix` is not included; use the DAX and build guide to create it in Power BI Desktop.
 
 ## Existing calculation preview
 
