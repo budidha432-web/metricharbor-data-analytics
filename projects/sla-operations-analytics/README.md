@@ -39,6 +39,18 @@ These are findings about this synthetic sample only, not claims about actual ser
 
 This is a generated visual summary of synthetic calculations, not a screenshot of a native Power BI report.
 
+### Dashboard design previews
+
+**Power BI-style layout**
+
+![SLA Power BI dashboard design preview](assets/powerbi-dashboard-preview.svg)
+
+**Tableau-style layout**
+
+![SLA Tableau dashboard design preview](assets/tableau-dashboard-preview.svg)
+
+These are generated design previews based on the synthetic sample, not screenshots captured from Power BI Desktop or Tableau Desktop. No native PBIX or TWB/TWBX file is included.
+
 ## Dashboard specification
 
 Executive view: total tickets, resolved tickets, open backlog, resolution SLA compliance, average first response, average resolution, reopen rate and CSAT.
