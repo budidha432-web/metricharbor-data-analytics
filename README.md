@@ -20,7 +20,7 @@
 | Capability | Included evidence | Honest status |
 |---|---|---|
 | SQL | Snowflake analysis, transformations, validation and query patterns | Source files included; live warehouse execution is not claimed |
-| Power BI | DAX measure files and dashboard build guides | DAX source included; no native PBIX dashboard is included |
+| Power BI | DAX measure files and build guides for Sales, SLA and Retail | DAX source and reproducible build specifications included; no native PBIX or genuine Power BI screenshots are included |
 | Tableau | Calculated-field and dashboard build guide | No native TWB/TWBX workbook is included |
 | Python | pandas analysis scripts, sample CSVs and automated tests | Runnable code included; test coverage varies by project |
 | Business analysis | Requirements, business rules, source mapping and UAT examples | Documentation and template artefacts |
