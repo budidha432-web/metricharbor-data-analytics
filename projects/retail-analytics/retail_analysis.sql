@@ -12,5 +12,14 @@ SELECT category, SUM(net_sales) AS net_sales, SUM(gross_profit) AS gross_profit,
 FROM line_metrics
 GROUP BY category ORDER BY net_sales DESC;
 
+-- CTE scope is one statement; restate it for the regional breakdown.
+WITH line_metrics AS (
+    SELECT region, category,
+           IFF(is_returned = 1, 0, quantity * unit_price - discount_amount) AS net_sales,
+           IFF(is_returned = 1, 0, quantity * (unit_price - unit_cost) - discount_amount) AS gross_profit
+    FROM DEMO.RETAIL.RETAIL_SALES
+)
 SELECT region, category, SUM(net_sales) AS net_sales, SUM(gross_profit) AS gross_profit
-FROM line_metrics GROUP BY region, category ORDER BY region, net_sales DESC;
+FROM line_metrics
+GROUP BY region, category
+ORDER BY region, net_sales DESC;
