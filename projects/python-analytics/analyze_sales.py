@@ -55,6 +55,7 @@ def load_sales(path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     checks = [
         (df["order_line_id"].isna() | df["order_line_id"].str.strip().eq(""), "MISSING_ORDER_LINE_ID"),
         (df["order_id"].isna() | df["order_id"].str.strip().eq(""), "MISSING_ORDER_ID"),
+        (df["region"].isna() | df["region"].astype("string").str.strip().eq(""), "MISSING_REGION"),
         (df["order_date"].isna(), "INVALID_ORDER_DATE"),
         (df["quantity"].isna() | df["quantity"].le(0), "INVALID_QUANTITY"),
         (df["unit_price"].isna() | df["unit_price"].lt(0), "INVALID_UNIT_PRICE"),
@@ -99,9 +100,9 @@ def load_targets(path: str | Path) -> pd.DataFrame:
         raise ValueError("Targets contain a missing or invalid month, region or target.")
     if targets["sales_target"].lt(0).any():
         raise ValueError("Sales targets cannot be negative.")
-    if targets.duplicated(["target_month", "region"]).any():
-        raise ValueError("Targets must be unique at month + region grain.")
     targets["sales_month"] = targets["target_month"].dt.to_period("M").dt.to_timestamp()
+    if targets.duplicated(["sales_month", "region"]).any():
+        raise ValueError("Targets must be unique at month + region grain.")
     return targets
 
 
