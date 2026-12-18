@@ -50,6 +50,7 @@ class SalesAnalysisTests(unittest.TestCase):
             ["L1", "O2", "2026-01-02", "North", "A", "P1", 1, 10, 5, 0, "false"],
             ["L3", "O3", "not-a-date", "South", "B", "P2", 1, 10, 5, 0, "false"],
             ["L4", "O4", "2026-01-04", "West", "C", "P3", 1, 10, 5, 11, "false"],
+            ["L5", "O5", "2026-01-05", "", "D", "P4", 1, 10, 5, 0, "false"],
         ], columns=[
             "order_line_id", "order_id", "order_date", "region", "product_category",
             "product_name", "quantity", "unit_price", "unit_cost", "discount_amount",
@@ -65,10 +66,13 @@ class SalesAnalysisTests(unittest.TestCase):
         self.assertIn("DUPLICATE_ORDER_LINE_ID", reasons)
         self.assertIn("INVALID_ORDER_DATE", reasons)
         self.assertIn("DISCOUNT_EXCEEDS_GROSS_SALES", reasons)
+        self.assertIn("MISSING_REGION", reasons)
 
     def test_duplicate_target_grain_is_rejected(self):
         targets = pd.read_csv(self.targets_path)
-        targets = pd.concat([targets, targets.iloc[[0]]], ignore_index=True)
+        duplicate_month = targets.iloc[[0]].copy()
+        duplicate_month.loc[:, "target_month"] = "2026-01-15"
+        targets = pd.concat([targets, duplicate_month], ignore_index=True)
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "targets.csv"
             targets.to_csv(path, index=False)
