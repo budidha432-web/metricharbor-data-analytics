@@ -1,0 +1,16 @@
+-- FactTickets has one row per ticket; dimensions relate one-to-many.
+Total Tickets := DISTINCTCOUNT(FactTickets[ticket_id])
+Resolved Tickets := CALCULATE([Total Tickets], FactTickets[status] = "Resolved")
+Open Tickets := CALCULATE([Total Tickets], FactTickets[status] = "Open")
+SLA Met Tickets :=
+CALCULATE([Resolved Tickets],
+    FILTER(FactTickets, FactTickets[resolution_hours] <= FactTickets[sla_target_hours]))
+Resolution SLA Compliance % := DIVIDE([SLA Met Tickets], [Resolved Tickets])
+Average First Response (Hours) :=
+CALCULATE(AVERAGE(FactTickets[first_response_hours]), FactTickets[status] = "Resolved")
+Average Resolution (Hours) :=
+CALCULATE(AVERAGE(FactTickets[resolution_hours]), FactTickets[status] = "Resolved")
+Reopened Tickets :=
+CALCULATE([Resolved Tickets], FactTickets[reopened_flag] = 1)
+Reopen Rate % := DIVIDE([Reopened Tickets], [Resolved Tickets])
+Average CSAT := CALCULATE(AVERAGE(FactTickets[csat_score]), FactTickets[status] = "Resolved")
