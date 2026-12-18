@@ -3,7 +3,7 @@
 **A practical portfolio by Budidha Dhanjanyaya Srinivas**  
 **Focus areas:** Data Analytics · Business Intelligence · Analytics Engineering · Data Products
 
-[View this portfolio on GitHub](https://github.com/budidha432-web/power-bi-portfolio) · [LinkedIn](https://linkedin.com/in/dhanjanyaya-srinivas-budidha-420b55321)
+[View this portfolio on GitHub](https://github.com/budidha432-web/metricharbor-data-analytics) · [LinkedIn](https://linkedin.com/in/dhanjanyaya-srinivas-budidha-420b55321)
 
 > Turning raw data into trusted metrics, useful dashboards and business decisions.
 
@@ -66,7 +66,7 @@ Each case study should explain:
 - GitHub: https://github.com/budidha432-web
 
 ---
-*MetricHarbor is a portfolio brand. The GitHub repository URL remains unchanged for now.*
+*MetricHarbor is the portfolio brand for this data, BI and analytics repository.*
 
 ## Additional technical work
 
