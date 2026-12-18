@@ -3,7 +3,7 @@
 **A practical portfolio by Budidha Dhanjanyaya Srinivas**  
 **Focus areas:** Data Analytics · Business Intelligence · Analytics Engineering · Data Products
 
-[View this portfolio on GitHub](https://github.com/budidha432-web/power-bi-portfolio) · [LinkedIn](https://linkedin.com/in/dhananjaya-srinivas-budidha-420b55321)
+[View this portfolio on GitHub](https://github.com/budidha432-web/power-bi-portfolio) · [LinkedIn](https://linkedin.com/in/dhanjanyaya-srinivas-budidha-420b55321)
 
 > Turning raw data into trusted metrics, useful dashboards and business decisions.
 
@@ -62,7 +62,7 @@ Each case study should explain:
 
 ## Contact
 
-- LinkedIn: https://linkedin.com/in/dhananjaya-srinivas-budidha-420b55321
+- LinkedIn: https://linkedin.com/in/dhanjanyaya-srinivas-budidha-420b55321
 - GitHub: https://github.com/budidha432-web
 
 ---
