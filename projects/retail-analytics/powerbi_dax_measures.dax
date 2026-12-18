@@ -1,0 +1,53 @@
+/*
+MetricHarbor | Retail Analytics
+Model: FactRetailSales at transaction-line grain.
+Dimensions: DimDate, DimRegion, DimProductCategory, DimProduct.
+Use one-to-many dimension-to-fact relationships.
+Amounts are sample units; currency is unspecified.
+*/
+Net Sales :=
+SUMX(
+    FILTER(FactRetailSales, FactRetailSales[is_returned] = FALSE()),
+    FactRetailSales[quantity] * FactRetailSales[unit_price]
+        - COALESCE(FactRetailSales[discount_amount], 0)
+)
+
+Gross Profit :=
+SUMX(
+    FILTER(FactRetailSales, FactRetailSales[is_returned] = FALSE()),
+    FactRetailSales[quantity] * (FactRetailSales[unit_price] - FactRetailSales[unit_cost])
+        - COALESCE(FactRetailSales[discount_amount], 0)
+)
+
+Gross Margin % :=
+DIVIDE([Gross Profit], [Net Sales])
+
+Net Units :=
+CALCULATE(
+    SUM(FactRetailSales[quantity]),
+    FactRetailSales[is_returned] = FALSE()
+)
+
+Transaction Lines :=
+COUNTROWS(FactRetailSales)
+
+Returned Lines :=
+CALCULATE(
+    COUNTROWS(FactRetailSales),
+    FactRetailSales[is_returned] = TRUE()
+)
+
+Return Line Rate % :=
+DIVIDE([Returned Lines], [Transaction Lines])
+
+Category Sales Contribution % :=
+DIVIDE(
+    [Net Sales],
+    CALCULATE([Net Sales], REMOVEFILTERS(DimProductCategory))
+)
+
+Average Selling Price :=
+DIVIDE([Net Sales], [Net Units])
+
+-- Reconcile all measures to Python/SQL using identical filters.
+-- Returned lines contribute zero to net sales, profit and net units.
