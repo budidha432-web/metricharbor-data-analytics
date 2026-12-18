@@ -47,6 +47,18 @@ These findings describe only this small synthetic sample. They are not market in
 
 This is a generated visual summary of synthetic calculations, not a screenshot of a native Power BI report.
 
+### Dashboard design previews
+
+**Power BI-style layout**
+
+![Retail Power BI dashboard design preview](assets/powerbi-dashboard-preview.svg)
+
+**Tableau-style layout**
+
+![Retail Tableau dashboard design preview](assets/tableau-dashboard-preview.svg)
+
+These are generated design previews based on the synthetic sample, not screenshots captured from Power BI Desktop or Tableau Desktop. No native PBIX or TWB/TWBX file is included.
+
 ## Dashboard design
 
 An executive page should show net sales, gross profit, gross margin and net units; category revenue/margin comparison; regional sales contribution; and transaction detail. A second page can add product ranking and return analysis.
