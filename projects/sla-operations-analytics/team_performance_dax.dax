@@ -1,0 +1,35 @@
+/*
+Load team_assignments.csv as TeamAssignments and create a one-to-one
+relationship from FactTickets[ticket_id] to TeamAssignments[ticket_id].
+Use TeamAssignments[team] on report visuals.
+*/
+Team Resolved Tickets :=
+CALCULATE(
+    DISTINCTCOUNT(FactTickets[ticket_id]),
+    FactTickets[status] = "Resolved"
+)
+
+Team SLA Met Tickets :=
+CALCULATE(
+    [Team Resolved Tickets],
+    FILTER(
+        FactTickets,
+        FactTickets[resolution_hours] <= FactTickets[sla_target_hours]
+    )
+)
+
+Team SLA Compliance % :=
+DIVIDE([Team SLA Met Tickets], [Team Resolved Tickets])
+
+Team Average Resolution Hours :=
+CALCULATE(
+    AVERAGE(FactTickets[resolution_hours]),
+    FactTickets[status] = "Resolved"
+)
+
+Team Reopened Tickets :=
+CALCULATE(
+    DISTINCTCOUNT(FactTickets[ticket_id]),
+    FactTickets[status] = "Resolved",
+    FactTickets[reopened_flag] = 1
+)
