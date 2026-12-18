@@ -8,16 +8,20 @@
 ## Featured projects
 
 - [Sales Performance & BI](projects/sales-performance/README.md) — synthetic sales and targets, SQL, Python companion analysis, Power BI DAX measures and Tableau/Power BI build guides.
-- [SLA & Service Operations Analytics](projects/sla-operations-analytics/README.md) — synthetic support-ticket dataset, SLA compliance analysis, priority diagnostics, Python/pandas, Snowflake SQL and DAX measures.
-- [Retail Analytics](projects/retail-analytics/README.md) — synthetic retail transactions, category revenue/margin findings, returns handling, Python/pandas and Snowflake SQL.
+- [SLA & Service Operations Analytics](projects/sla-operations-analytics/README.md) — synthetic support tickets plus team mapping, SLA compliance, team performance, priority diagnostics, Python/Pandas, Snowflake SQL and Power BI DAX.
+- [Retail Analytics](projects/retail-analytics/README.md) — synthetic retail transactions, category revenue/margin, returns handling and a separate six-month dataset for monthly sales trends, with Python/Pandas, Snowflake SQL and Power BI DAX.
 - [Cloud Data & BI](projects/cloud-data-bi/README.md) — S3-to-Snowflake reference architecture, mapping, sample input, validation SQL and operational runbook.
 - [Business Analysis](projects/business-analysis/README.md) — requirement lifecycle, KPI definition, source mapping and UAT examples.
 - [SQL Analytics](projects/sql-analytics/README.md) — query patterns for joins, windows, deduplication, reconciliation and performance analysis.
 - [Python Analytics](projects/python-analytics/README.md) — runnable pandas analysis with unit tests and verified sample outputs.
 
+## Resume-to-portfolio evidence map
+
+The [resume-to-portfolio evidence map](docs/resume-to-portfolio-evidence.md) links each project claim to its datasets, SQL, Python, DAX and documentation.
+
 ## Native Tableau workbooks
 
-Editable Tableau workbook source files (`.twb`) are included for all three case studies. Open each file in Tableau Desktop/Public and verify the adjacent CSV connection. These are workbook sources, not captured screenshots. Native Power BI `.pbix` files are not included.
+Editable Tableau workbook source files (.twb) are included for all three case studies. Open each file in Tableau Desktop/Public and verify the adjacent CSV connection. These are workbook sources, not captured screenshots. Native Power BI .pbix files are not included.
 
 - [Sales Performance Tableau workbook](projects/sales-performance/tableau_workbook.twb)
 - [SLA & Operations Tableau workbook](projects/sla-operations-analytics/tableau_workbook.twb)
@@ -25,10 +29,11 @@ Editable Tableau workbook source files (`.twb`) are included for all three case 
 
 ## BI dashboard gallery
 
-Browse all six Power BI-style and Tableau-style dashboard design previews in the [BI Dashboard Gallery](DASHBOARD_GALLERY.md). It covers Sales Performance, SLA & Operations, and Retail Analytics, with links to each project's source measures and build documentation. These are generated design previews, not native-tool screenshots or PBIX/TWBX workbooks.
-## Dashboard screenshot gallery
+Browse all six Power BI-style and Tableau-style dashboard design previews in the [BI Dashboard Gallery](DASHBOARD_GALLERY.md). It covers Sales Performance, SLA & Operations, and Retail Analytics, with links to each project's source measures and build documentation. These are generated design previews, not native-tool screenshots.
 
-These six portfolio visuals are generated dashboard design previews based on the synthetic datasets. They are provided as visual evidence of the intended Power BI and Tableau report layouts; they are **not captured from the Power BI or Tableau desktop applications**.
+## Dashboard preview gallery
+
+These six portfolio visuals are generated dashboard design previews based on synthetic datasets. They document the intended Power BI and Tableau report layouts; they are **not captured from the Power BI or Tableau desktop applications**.
 
 ### Sales Performance
 
@@ -60,20 +65,20 @@ These six portfolio visuals are generated dashboard design previews based on the
 
 ![Retail Analytics Tableau dashboard preview](projects/retail-analytics/assets/tableau-dashboard-preview.svg)
 
-[Open the full dashboard gallery](DASHBOARD_GALLERY.md). Native PBIX and TWB/TWBX files and genuine application-captured screenshots are not included yet.
+[Open the full dashboard gallery](DASHBOARD_GALLERY.md). Genuine application-captured screenshots and native Power BI PBIX files are not included.
 
 ## Evidence and implementation status
 
 | Capability | Included evidence | Honest status |
 |---|---|---|
 | SQL | Snowflake analysis, transformations, validation and query patterns | Source files included; live warehouse execution is not claimed |
-| Power BI | DAX measure files, build guides and clearly labelled Power BI-style design previews for Sales, SLA and Retail | DAX source and reproducible build specifications included; generated dashboard design previews are included; no native PBIX or genuine Power BI Desktop screenshots are included |
-| Tableau | Calculated fields, dashboard build guide and clearly labelled Tableau-style design previews for Sales, SLA and Retail | generated dashboard design previews are included; no native TWB/TWBX workbook or genuine Tableau Desktop screenshots are included |
+| Power BI | DAX measure files, build guides and generated Power BI-style previews for Sales, SLA and Retail | DAX source and reproducible build specifications included; no native PBIX or genuine Power BI Desktop screenshots |
+| Tableau | Tableau workbook source files, build guides and generated Tableau-style previews | .twb sources included but not validated in Tableau Desktop/Public; no genuine application screenshots |
 | Python | pandas analysis scripts, sample CSVs and automated tests | Runnable code included; test coverage varies by project |
 | Business analysis | Requirements, business rules, source mapping and UAT examples | Documentation and template artefacts |
 | AWS S3 + Snowflake | Architecture, DDL, load example, transformations, checks and runbook | Reference design; no live cloud deployment is claimed |
-| SLA operations | Ticket-level sample, SLA logic, priority analysis and DAX | Synthetic case study; targets are illustrative |
-| Retail analytics | Transaction sample, return/discount rules and category analysis | Synthetic case study; limited sample size |
+| SLA operations | Ticket-level sample, synthetic team mapping, SLA logic, priority/team analysis and DAX | Synthetic case study; targets and team assignments are illustrative |
+| Retail analytics | Transaction sample, return/discount rules, six-month trend sample and category/monthly analysis | Synthetic case study; limited sample size and period |
 
 ## Additional domain briefs
 
@@ -95,17 +100,19 @@ Install dependencies and run:
     python -m pip install -r requirements.txt
     python projects/python-analytics/analyze_sales.py
     python projects/sla-operations-analytics/analyze_sla.py
+    python projects/sla-operations-analytics/team_performance.py
     python projects/retail-analytics/analyze_retail.py
+    python projects/retail-analytics/monthly_sales_trend.py
     python -m unittest discover -s tests -v
 
-GitHub Actions runs the sales, SLA and retail sample analyses and the repository's automated tests on pushes and pull requests to main.
+GitHub Actions runs the repository's configured sample analyses and automated tests on pushes and pull requests to main.
 
 ## Portfolio integrity
 
 - All sample datasets are synthetic and clearly labelled.
 - No employer, customer or production data is represented.
 - Sample calculations are not professional achievements or claimed business impact.
-- A source SQL file, DAX measure, design guide, screenshot and deployed dashboard are different evidence levels; the repository labels them separately.
+- A source SQL file, DAX measure, design guide, generated preview and deployed dashboard are different evidence levels; the repository labels them separately.
 - No currency is inferred where the sample data does not define one.
 - No credentials or production secrets are stored in this repository.
 
