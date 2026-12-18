@@ -1,0 +1,33 @@
+/*
+Use sample_retail_sales_trend.csv as FactRetailSalesTrend.
+Create a marked DimDate table and a one-to-many relationship to order_date.
+*/
+Trend Net Sales :=
+SUMX(
+    FILTER(FactRetailSalesTrend, FactRetailSalesTrend[is_returned] = 0),
+    FactRetailSalesTrend[quantity] * FactRetailSalesTrend[unit_price]
+        - FactRetailSalesTrend[discount_amount]
+)
+
+Trend Gross Profit :=
+SUMX(
+    FILTER(FactRetailSalesTrend, FactRetailSalesTrend[is_returned] = 0),
+    FactRetailSalesTrend[quantity]
+        * (FactRetailSalesTrend[unit_price] - FactRetailSalesTrend[unit_cost])
+        - FactRetailSalesTrend[discount_amount]
+)
+
+Trend Gross Margin % :=
+DIVIDE([Trend Gross Profit], [Trend Net Sales])
+
+Previous Month Net Sales :=
+CALCULATE(
+    [Trend Net Sales],
+    DATEADD(DimDate[Date], -1, MONTH)
+)
+
+Monthly Sales Change % :=
+DIVIDE(
+    [Trend Net Sales] - [Previous Month Net Sales],
+    [Previous Month Net Sales]
+)
