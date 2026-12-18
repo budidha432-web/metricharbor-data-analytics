@@ -1,11 +1,22 @@
-# Marketing Analytics
-**Objective:** Evaluate campaign reach, engagement, conversion and return on marketing investment.
+# Marketing Analytics | Campaign Funnel & Channel Performance
 
-## KPIs
-Impressions, clicks, click-through rate, leads, conversion rate, cost per lead, customer acquisition cost and campaign ROI.
+## Objective
+Connect campaign spend and engagement to qualified leads, conversions and revenue with clear attribution assumptions.
 
-## Workflow
-Standardize campaign/channel taxonomy; validate attribution windows; deduplicate leads; distinguish sourced and influenced conversions; compare spend and outcomes over equivalent periods.
+## KPI definitions
+| KPI | Definition |
+|---|---|
+| Impressions | Served ad impressions |
+| CTR | Clicks / impressions |
+| CPC | Spend / clicks |
+| Conversion rate | Conversions / defined eligible clicks or sessions |
+| Cost per acquisition | Spend / attributed acquisitions |
+| ROAS | Attributed revenue / ad spend |
+
+## Model
+FactCampaignDaily, FactWebSession, FactLead, FactConversion, DimDate, DimCampaign, DimChannel and DimAudience. Define identity resolution and attribution windows before reporting.
 
 ## Dashboard
-Campaign overview, funnel conversion, channel efficiency, audience segment and spend-versus-return analysis.
+Executive channel mix, funnel conversion, campaign efficiency, cohort/retention and attribution comparison.
+
+Deduplicate conversions, distinguish click-through and view-through attribution, handle cross-device identity, refunds and delayed conversions. ROAS is not incremental lift. Synthetic examples only.
