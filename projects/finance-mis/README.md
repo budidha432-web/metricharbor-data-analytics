@@ -1,13 +1,22 @@
-# Finance & MIS Reporting
-**Objective:** Provide a repeatable management view of budget, actuals, forecast and financial variance.
+# Finance & MIS Analytics | Budget, Actuals & Forecast
 
-## KPIs
-Budget, actual spend, variance amount, variance %, forecast, revenue, operating cost and contribution margin.
+## Objective
+Create consistent management reporting for financial performance, budget tracking and forecast variance.
 
-## Controls
-Use an approved reporting calendar; reconcile totals to finance source; define sign conventions; separate one-time adjustments; show refresh timestamp and unresolved exceptions.
+## KPI definitions
+| KPI | Definition |
+|---|---|
+| Actual | Posted amount for selected accounting period |
+| Budget variance | Actual − budget |
+| Budget variance % | (Actual − budget) / ABS(budget), with zero-budget handling |
+| Forecast variance | Actual − forecast |
+| Run rate | Actual to date / elapsed period × full period length, when appropriate |
+| Gross margin % | (Revenue − COGS) / Revenue |
 
-## MIS pack
-Executive summary; department-wise budget versus actual; monthly trend; top favorable/unfavorable variances; commentary and action owner.
+## Data model
+FactGLActual, FactBudget, FactForecast, DimAccount, DimCostCenter, DimEntity, DimScenario and DimDate. Keep scenario and currency explicit; never join facts at incompatible grain.
 
-Variance = Actual - Budget. Variance % = (Actual - Budget) / Budget, with explicit handling when budget is zero.
+## Reporting
+P&L overview, cost-center variance, revenue and margin trends, forecast bridge and account-level drill-through.
+
+Reconcile to approved ledger totals; document accruals, reversals, intercompany eliminations, FX rates, fiscal calendar, sign conventions and closed-period status. Synthetic examples only.
