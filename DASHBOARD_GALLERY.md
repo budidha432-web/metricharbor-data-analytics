@@ -28,6 +28,8 @@ Open each `.twb` in Tableau Desktop/Public. The workbook references the CSV in t
 
 ## SLA & Operations Analysis
 
+Team-level supporting analysis: [team assignment sample](projects/sla-operations-analytics/team_assignments.csv) · [Python team analysis](projects/sla-operations-analytics/team_performance.py) · [Snowflake SQL](projects/sla-operations-analytics/team_performance.sql) · [Power BI DAX](projects/sla-operations-analytics/team_performance_dax.dax)
+
 ### Power BI
 
 ![SLA Operations Power BI dashboard design preview](projects/sla-operations-analytics/assets/powerbi-dashboard-preview.svg)
@@ -42,6 +44,8 @@ Open each `.twb` in Tableau Desktop/Public. The workbook references the CSV in t
 
 ## Retail Analytics
 
+Monthly trend supporting files: [six-month synthetic dataset](projects/retail-analytics/sample_retail_sales_trend.csv) · [Python trend analysis](projects/retail-analytics/monthly_sales_trend.py) · [Snowflake SQL](projects/retail-analytics/monthly_sales_trend.sql) · [Power BI DAX](projects/retail-analytics/monthly_sales_trend_dax.dax)
+
 ### Power BI
 
 ![Retail Analytics Power BI dashboard design preview](projects/retail-analytics/assets/powerbi-dashboard-preview.svg)
@@ -53,6 +57,10 @@ Open each `.twb` in Tableau Desktop/Public. The workbook references the CSV in t
 ![Retail Analytics Tableau dashboard design preview](projects/retail-analytics/assets/tableau-dashboard-preview.svg)
 
 [Open full-size Tableau preview](projects/retail-analytics/assets/tableau-dashboard-preview.svg) · [Project README](projects/retail-analytics/README.md)
+
+## Resume evidence
+
+See the [resume-to-portfolio evidence map](docs/resume-to-portfolio-evidence.md) for the datasets, scripts, SQL and DAX that support each project statement.
 
 ## Native application files
 
