@@ -51,7 +51,7 @@ Install dependencies and run:
     python projects/retail-analytics/analyze_retail.py
     python -m unittest discover -s tests -v
 
-The GitHub Actions workflow currently runs the repository's established Python sales tests and link checks. The new SLA and retail scripts should also be run locally as shown above; they are not yet included in that automated test suite.
+GitHub Actions runs the sales, SLA and retail sample analyses and the repository's automated tests on pushes and pull requests to main.
 
 ## Portfolio integrity
 
