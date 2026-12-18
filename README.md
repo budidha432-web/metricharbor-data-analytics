@@ -67,3 +67,15 @@ Each case study should explain:
 
 ---
 *MetricHarbor is a portfolio brand. The GitHub repository URL remains unchanged for now.*
+
+## Additional technical work
+
+- [SQL Analytics](projects/sql-analytics/README.md) — SQL foundations through advanced analytics patterns.
+- [Python Analytics](projects/python-analytics/README.md) — pandas workflow and runnable synthetic sales analysis script.
+- [AI-Assisted Analytics](projects/ai-analytics/README.md) — responsible use cases, evaluation and human review.
+
+## Delivery standards and reference guides
+
+- [Portfolio skills and evidence map](docs/portfolio-skills-matrix.md)
+- [Data governance and quality playbook](docs/data-governance-and-quality.md)
+- [End-to-end analytics delivery playbook](docs/end-to-end-delivery-playbook.md)
