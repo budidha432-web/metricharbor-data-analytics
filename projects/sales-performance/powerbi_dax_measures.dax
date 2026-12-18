@@ -5,7 +5,8 @@ Assumed model:
   FactSalesTargets: one row per Month + Region
   DimDate, DimRegion, DimProduct dimensions
 Create one-to-many relationships from dimensions to facts.
-Use a shared Month key for monthly target comparisons.
+Use shared Month and Region dimensions for actual/target comparisons.
+Currency is unspecified in the synthetic source data.
 */
 
 Net Sales :=
@@ -34,8 +35,15 @@ CALCULATE(
 Average Order Value :=
 DIVIDE([Net Sales], [Order Count])
 
+-- Targets are defined at Month + Region grain, not Product grain.
+-- Return BLANK when a product filter is active rather than comparing a
+-- product subset of sales against the full regional target.
 Sales Target :=
-SUM(FactSalesTargets[sales_target])
+IF(
+    ISFILTERED(DimProduct),
+    BLANK(),
+    SUM(FactSalesTargets[sales_target])
+)
 
 Variance to Target :=
 [Net Sales] - [Sales Target]
@@ -55,6 +63,7 @@ DIVIDE(
     [Previous Month Sales]
 )
 
--- Validation tip:
--- Compare Net Sales and Gross Profit to SQL aggregates for identical
--- date, region and product filters before publishing the report.
+-- Validation:
+-- Reconcile measures to SQL using identical date and region filters.
+-- Confirm the model has a continuous marked date table and one-to-many
+-- dimension-to-fact relationships. Do not relate fact tables directly.
