@@ -1,11 +1,25 @@
-# Supply Chain Analytics
-**Objective:** Measure supplier reliability, inventory health and delivery service levels.
+# Supply Chain Analytics | Inventory, Suppliers & Delivery
 
-## KPIs
-On-time delivery = on-time deliveries / total deliveries; fill rate = units fulfilled / units ordered; lead time = receipt date - PO date; inventory days = average inventory / average daily usage; defect rate = defective units / received units.
+## Objective
+Provide visibility into inventory health, supplier reliability, purchase orders and delivery performance.
 
-## Workflow
-Validate PO and shipment keys; reconcile ordered, shipped and received quantities; identify late/partial deliveries; segment performance by supplier, lane and product.
+## Core questions
+Which SKUs are below reorder point? Which suppliers miss promised dates? How much inventory is slow-moving or excess? Where are lead times variable? What is the value and age of open purchase orders?
+
+## KPI definitions
+| KPI | Definition |
+|---|---|
+| OTIF | Deliveries on/before promise date and in full / eligible deliveries |
+| Supplier lead time | Receipt date − PO release date |
+| Inventory days of cover | Available inventory / average daily demand |
+| Fill rate | Units shipped / units ordered |
+| Backorder rate | Backordered lines / eligible order lines |
+| Inventory turnover | COGS / average inventory value |
+
+## Model
+FactPurchaseOrderLine, FactShipment, FactInventorySnapshot, DimDate, DimSupplier, DimProduct and DimWarehouse. Inventory snapshots are semi-additive: do not sum stock across dates.
 
 ## Dashboard
-Supply chain overview, supplier scorecard, delivery SLA trend, inventory risk and exception drill-through.
+Executive supply chain, supplier scorecard, inventory risk, delivery exceptions and SKU drill-through.
+
+Validate units of measure, partial receipts, cancelled POs, split shipments, promised-date changes, snapshot timestamp and key integrity. Synthetic data only.
