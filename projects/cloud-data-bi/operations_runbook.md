@@ -50,7 +50,7 @@ GROUP BY transaction_id HAVING COUNT(*) > 1;
 ## Rerun safety
 - Never blindly truncate production tables.
 - Confirm whether the failed step is safe to replay.
-- Use immutable source files and unique batch IDs.
+- Use immutable source files, capture METADATA$FILENAME and METADATA$FILE_ROW_NUMBER, and assign unique batch IDs.
 - Prefer MERGE/upsert keyed by a stable business key.
 - Record retry attempt and operator/change reference in audit history.
 - Reconcile after replay before marking the incident resolved.
