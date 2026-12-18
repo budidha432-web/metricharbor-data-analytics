@@ -33,7 +33,7 @@ These are findings about this synthetic sample only, not claims about actual ser
 - [Snowflake SQL analysis](sla_analysis.sql)
 - [Power BI DAX measures](powerbi_dax_measures.dax)
 
-## Dashboard specification
+## Visual preview\n\n![SLA operations sample dashboard preview](assets/sla-preview.svg)\n\nThis is a generated visual summary of synthetic calculations, not a screenshot of a native Power BI report.\n\n## Dashboard specification
 
 Executive view: total tickets, resolved tickets, open backlog, resolution SLA compliance, average first response, average resolution, reopen rate and CSAT.
 
