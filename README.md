@@ -15,6 +15,14 @@
 - [SQL Analytics](projects/sql-analytics/README.md) — query patterns for joins, windows, deduplication, reconciliation and performance analysis.
 - [Python Analytics](projects/python-analytics/README.md) — runnable pandas analysis with unit tests and verified sample outputs.
 
+## Native Tableau workbooks
+
+Editable Tableau workbook source files (`.twb`) are included for all three case studies. Open each file in Tableau Desktop/Public and verify the adjacent CSV connection. These are workbook sources, not captured screenshots. Native Power BI `.pbix` files are not included.
+
+- [Sales Performance Tableau workbook](projects/sales-performance/tableau_workbook.twb)
+- [SLA & Operations Tableau workbook](projects/sla-operations-analytics/tableau_workbook.twb)
+- [Retail Analytics Tableau workbook](projects/retail-analytics/tableau_workbook.twb)
+
 ## BI dashboard gallery
 
 Browse all six Power BI-style and Tableau-style dashboard design previews in the [BI Dashboard Gallery](DASHBOARD_GALLERY.md). It covers Sales Performance, SLA & Operations, and Retail Analytics, with links to each project's source measures and build documentation. These are generated design previews, not native-tool screenshots or PBIX/TWBX workbooks.
