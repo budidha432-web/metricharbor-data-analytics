@@ -1,0 +1,60 @@
+/*
+MetricHarbor | Sales Performance
+Assumed model:
+  FactSales: one row per order line
+  FactSalesTargets: one row per Month + Region
+  DimDate, DimRegion, DimProduct dimensions
+Create one-to-many relationships from dimensions to facts.
+Use a shared Month key for monthly target comparisons.
+*/
+
+Net Sales :=
+SUMX(
+    FILTER(FactSales, FactSales[is_returned] = FALSE()),
+    FactSales[quantity] * FactSales[unit_price]
+        - COALESCE(FactSales[discount_amount], 0)
+)
+
+Gross Profit :=
+SUMX(
+    FILTER(FactSales, FactSales[is_returned] = FALSE()),
+    FactSales[quantity] * (FactSales[unit_price] - FactSales[unit_cost])
+        - COALESCE(FactSales[discount_amount], 0)
+)
+
+Gross Margin % :=
+DIVIDE([Gross Profit], [Net Sales])
+
+Order Count :=
+CALCULATE(
+    DISTINCTCOUNT(FactSales[order_id]),
+    FactSales[is_returned] = FALSE()
+)
+
+Average Order Value :=
+DIVIDE([Net Sales], [Order Count])
+
+Sales Target :=
+SUM(FactSalesTargets[sales_target])
+
+Variance to Target :=
+[Net Sales] - [Sales Target]
+
+Target Attainment % :=
+DIVIDE([Net Sales], [Sales Target])
+
+Previous Month Sales :=
+CALCULATE(
+    [Net Sales],
+    DATEADD(DimDate[Date], -1, MONTH)
+)
+
+MoM Sales Growth % :=
+DIVIDE(
+    [Net Sales] - [Previous Month Sales],
+    [Previous Month Sales]
+)
+
+-- Validation tip:
+-- Compare Net Sales and Gross Profit to SQL aggregates for identical
+-- date, region and product filters before publishing the report.
