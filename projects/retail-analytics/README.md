@@ -41,7 +41,13 @@ These findings describe only this small synthetic sample. They are not market in
 - [Python / pandas analysis](analyze_retail.py)
 - [Snowflake SQL category analysis](retail_analysis.sql)
 
-## Visual preview\n\n![Retail analytics sample dashboard preview](assets/retail-preview.svg)\n\nThis is a generated visual summary of synthetic calculations, not a screenshot of a native Power BI report.\n\n## Dashboard design
+## Visual preview
+
+![Retail analytics sample dashboard preview](assets/retail-preview.svg)
+
+This is a generated visual summary of synthetic calculations, not a screenshot of a native Power BI report.
+
+## Dashboard design
 
 An executive page should show net sales, gross profit, gross margin and net units; category revenue/margin comparison; regional sales contribution; and transaction detail. A second page can add product ranking and return analysis.
 
