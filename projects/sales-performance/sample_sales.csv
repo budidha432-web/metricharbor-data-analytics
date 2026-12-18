@@ -1,0 +1,25 @@
+order_line_id,order_id,order_date,region,product_category,product_name,quantity,unit_price,unit_cost,discount_amount,is_returned
+L001,O1001,2026-01-05,North,Electronics,Wireless Mouse,2,850,420,50,FALSE
+L002,O1001,2026-01-05,North,Accessories,USB-C Hub,1,1800,950,100,FALSE
+L003,O1002,2026-01-09,South,Home,Desk Lamp,2,1250,650,0,FALSE
+L004,O1003,2026-01-12,West,Fashion,Backpack,1,2200,1100,200,FALSE
+L005,O1004,2026-01-18,North,Electronics,Keyboard,1,2400,1300,100,FALSE
+L006,O1005,2026-01-22,South,Home,Storage Box,4,450,210,0,FALSE
+L007,O1006,2026-02-03,West,Electronics,Monitor,1,12500,8900,500,FALSE
+L008,O1007,2026-02-07,North,Fashion,Backpack,2,2200,1100,150,FALSE
+L009,O1008,2026-02-11,South,Accessories,USB-C Hub,2,1800,950,100,FALSE
+L010,O1009,2026-02-15,West,Home,Desk Lamp,1,1250,650,0,FALSE
+L011,O1010,2026-02-19,North,Electronics,Wireless Mouse,3,850,420,0,FALSE
+L012,O1011,2026-02-24,South,Fashion,Backpack,1,2200,1100,100,TRUE
+L013,O1012,2026-03-02,North,Electronics,Monitor,1,12500,8900,0,FALSE
+L014,O1013,2026-03-06,South,Home,Storage Box,5,450,210,50,FALSE
+L015,O1014,2026-03-10,West,Accessories,USB-C Hub,3,1800,950,150,FALSE
+L016,O1015,2026-03-14,North,Fashion,Backpack,1,2200,1100,0,FALSE
+L017,O1016,2026-03-20,South,Electronics,Keyboard,2,2400,1300,200,FALSE
+L018,O1017,2026-03-25,West,Home,Desk Lamp,3,1250,650,100,FALSE
+L019,O1018,2026-04-04,North,Electronics,Wireless Mouse,4,850,420,100,FALSE
+L020,O1019,2026-04-08,South,Accessories,USB-C Hub,1,1800,950,0,FALSE
+L021,O1020,2026-04-13,West,Electronics,Monitor,1,12500,8900,1000,FALSE
+L022,O1021,2026-04-17,North,Home,Storage Box,6,450,210,100,FALSE
+L023,O1022,2026-04-22,South,Fashion,Backpack,2,2200,1100,200,FALSE
+L024,O1023,2026-04-27,West,Electronics,Keyboard,1,2400,1300,0,FALSE
