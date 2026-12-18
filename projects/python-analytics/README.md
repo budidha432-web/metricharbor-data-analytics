@@ -1,41 +1,53 @@
 # Python for Analytics | Reproducible Data Workflows
 
-## Scope
-Python and pandas can support profiling, cleaning, exploratory analysis, reconciliation and repeatable reporting. This portfolio section is a learning/demo scope unless runnable notebooks or scripts are added.
+## Scope and evidence
 
-## Workflow
-1. Read source files with explicit dtypes and date parsing.
-2. Inspect shape, schema, nulls, uniqueness and distributions.
-3. Standardize strings, dates and numeric fields.
-4. Flag invalid records; do not silently discard them.
-5. Deduplicate with a documented business key and tie-breaker.
-6. Calculate metrics and compare against independent SQL totals.
-7. Export clean outputs and a quality summary.
+This project includes a runnable pandas script, a synthetic CSV input and automated unit tests. It demonstrates profiling, validation, rejection reasons, metric calculation and reconciliation. It is a portfolio exercise—not production or employer data.
 
-## Example
-```python
-import pandas as pd
+## Run from the repository root
 
-df = pd.read_csv("sample_transactions.csv")
-df["transaction_date"] = pd.to_datetime(df["transaction_date"], errors="coerce")
-df["quantity"] = pd.to_numeric(df["quantity"], errors="coerce")
-df["unit_price"] = pd.to_numeric(df["unit_price"], errors="coerce")
-df["discount_pct"] = pd.to_numeric(df["discount_pct"], errors="coerce")
-
-valid = (
-    df["transaction_id"].notna()
-    & df["transaction_date"].notna()
-    & df["quantity"].gt(0)
-    & df["unit_price"].ge(0)
-    & df["discount_pct"].between(0, 1)
-)
-accepted = df.loc[valid].copy()
-accepted["net_sales"] = (
-    accepted["quantity"] * accepted["unit_price"]
-    * (1 - accepted["discount_pct"])
-).round(2)
-rejected = df.loc[~valid].copy()
+```bash
+python -m pip install -r requirements.txt
+python projects/python-analytics/analyze_sales.py
+python -m unittest discover -s tests -v
 ```
 
-## Responsible practice
-Keep credentials out of notebooks, avoid personal/sensitive data, pin dependencies for reproducibility and record assumptions and data lineage.
+Optional custom inputs:
+
+```bash
+python projects/python-analytics/analyze_sales.py path/to/sales.csv --targets path/to/targets.csv
+```
+
+## Processing rules
+
+- Required fields and data types are validated before metrics are calculated.
+- Invalid dates, numeric values, return flags, missing keys and duplicate order-line IDs receive explicit rejection reasons.
+- All rows sharing a duplicated order-line key are excluded; the script does not silently pick a winner.
+- Returned lines contribute zero net sales and gross profit in this simplified scenario.
+- Sales targets must be unique at month + region grain. Actuals are aggregated to that grain before comparison.
+- Currency is intentionally unspecified in the synthetic files; amounts are sample units, not a claim about INR, USD or another currency.
+
+## Verified output for the included sample
+
+The included sample has 24 order lines, 23 distinct order IDs and one fully returned order. The analysis produces:
+
+| Measure | Result |
+|---|---:|
+| Accepted rows | 24 |
+| Rejected rows | 0 |
+| Net sales | 91,700.00 |
+| Gross profit | 35,720.00 |
+| Gross margin | 38.95% |
+| Active orders (excluding fully returned order) | 22 |
+| Average order value | 4,168.18 |
+| Sales targets total | 48,500.00 |
+
+These values are reproducible from the committed synthetic CSVs and are not market, customer or employment results.
+
+## Automated checks
+
+The unit tests verify expected sample totals, monthly and regional reconciliation, target-grain uniqueness, and handling of invalid and duplicated rows. GitHub Actions runs the tests and sample analysis on pushes and pull requests to `main`.
+
+## Limitations
+
+This example does not implement production orchestration, access controls, incremental storage, a cloud deployment or a full data observability platform. Validate business definitions and source contracts before adapting it to real data.
