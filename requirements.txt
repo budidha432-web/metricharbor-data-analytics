@@ -1,0 +1,2 @@
+# Dependencies for the runnable Python analytics example
+pandas>=2.2,<4
