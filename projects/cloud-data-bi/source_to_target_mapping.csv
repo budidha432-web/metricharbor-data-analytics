@@ -1,0 +1,12 @@
+source_field,target_field,target_type,transformation,business_rule,nullable
+transaction_id,transaction_id,VARCHAR,TRIM and empty-to-NULL,Business key; reject if missing,no
+transaction_date,transaction_date,DATE,TRY_TO_DATE,Reject invalid date,no
+customer_id,customer_id,VARCHAR,TRIM,Preserve source customer identifier,yes
+product_id,product_id,VARCHAR,TRIM,Preserve source product identifier,yes
+region,region,VARCHAR,UPPER(TRIM),Standardize region code,yes
+quantity,quantity,NUMBER,TRY_TO_NUMBER,Must be greater than zero,no
+unit_price,unit_price,NUMBER(18 2),TRY_TO_DECIMAL,Must be zero or greater,no
+discount_pct,discount_pct,NUMBER(9 4),TRY_TO_DECIMAL,Must be between 0 and 1 inclusive,no
+quantity+unit_price+discount_pct,net_sales,NUMBER(18 2),quantity*unit_price*(1-discount_pct),Round to two decimal places,derived
+source file metadata,source_file,VARCHAR,COPY/load metadata,Retain lineage,no
+ingestion control,batch_id,VARCHAR,Pipeline-generated batch identifier,Trace every load,no
