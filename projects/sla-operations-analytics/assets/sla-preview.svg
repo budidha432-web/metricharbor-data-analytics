@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+<title id="title">SLA operations sample dashboard preview</title><desc id="desc">Synthetic ticket summary with SLA compliance and priority-level rates.</desc>
+<rect width="960" height="440" rx="18" fill="#101827"/><text x="40" y="52" fill="#fff" font-family="Arial" font-size="27" font-weight="700">SLA &amp; Service Operations | Sample Preview</text><text x="40" y="82" fill="#9fb0c8" font-family="Arial" font-size="15">20 synthetic tickets · 18 resolved · 2 open · elapsed-hour targets</text>
+<g font-family="Arial"><g fill="#1e2c40"><rect x="40" y="112" width="270" height="100" rx="12"/><rect x="345" y="112" width="270" height="100" rx="12"/><rect x="650" y="112" width="270" height="100" rx="12"/></g><g fill="#9fb0c8" font-size="15"><text x="64" y="145">RESOLUTION SLA</text><text x="369" y="145">REOPENED TICKETS</text><text x="674" y="145">AVG RESOLUTION</text></g><g fill="#fff" font-size="32" font-weight="700"><text x="64" y="190">55.56%</text><text x="369" y="190">5 / 18</text><text x="674" y="190">10.94 hrs</text></g>
+<text x="48" y="260" fill="#fff" font-size="18" font-weight="700">SLA compliance by priority</text>
+<g fill="#9fb0c8" font-size="15"><text x="48" y="305">P1</text><text x="48" y="350">P2</text><text x="48" y="395">P3</text></g>
+<g fill="#24364d"><rect x="105" y="286" width="650" height="24" rx="5"/><rect x="105" y="331" width="650" height="24" rx="5"/><rect x="105" y="376" width="650" height="24" rx="5"/></g>
+<g fill="#56a6e8"><rect x="105" y="286" width="325" height="24" rx="5"/><rect x="105" y="331" width="371.4" height="24" rx="5"/><rect x="105" y="376" width="390" height="24" rx="5"/></g>
+<g fill="#fff" font-size="15"><text x="780" y="305">50.00% (3/6)</text><text x="780" y="350">57.14% (4/7)</text><text x="780" y="395">60.00% (3/5)</text></g></g></svg>
