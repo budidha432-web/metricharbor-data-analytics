@@ -65,7 +65,26 @@ These results are calculated from the included synthetic files; amounts are samp
 - [Tableau build guide](tableau_guide.md)
 - [Data dictionary](data_dictionary.md)
 
-## Visual preview
+## BI dashboard previews
+
+The following visual assets document the intended report layouts for both BI tools. They are generated previews based on the synthetic case-study metrics, **not screenshots captured from Power BI Desktop or Tableau**, and they are not native workbook files.
+
+### Power BI
+![Power BI sales dashboard design preview](assets/powerbi-dashboard-preview.svg)
+
+- [Open Power BI dashboard preview](assets/powerbi-dashboard-preview.svg)
+- [Power BI build guide](powerbi_guide.md)
+- [Power BI DAX measures](powerbi_dax_measures.dax)
+
+### Tableau
+![Tableau sales dashboard design preview](assets/tableau-dashboard-preview.svg)
+
+- [Open Tableau dashboard preview](assets/tableau-dashboard-preview.svg)
+- [Tableau build guide](tableau_guide.md)
+
+**Native file status:** A PBIX Power BI file and a TWB/TWBX Tableau workbook have not been created or validated yet. Do not describe these previews as deployed dashboards or native-tool screenshots.
+
+## Existing calculation preview
 
 ![Sales performance sample dashboard preview](assets/sales-preview.svg)
 
