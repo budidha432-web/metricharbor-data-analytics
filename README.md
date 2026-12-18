@@ -5,31 +5,32 @@
 
 > Turning raw data into traceable metrics, useful reporting and better business decisions.
 
-## Start here
+## Featured projects
 
-- [Sales Performance](projects/sales-performance/README.md) — synthetic dataset, Snowflake SQL analysis, DAX measures, and Power BI/Tableau build guides.
+- [Sales Performance & BI](projects/sales-performance/README.md) — synthetic sales and targets, SQL, Python companion analysis, Power BI DAX measures and Tableau/Power BI build guides.
+- [SLA & Service Operations Analytics](projects/sla-operations-analytics/README.md) — synthetic support-ticket dataset, SLA compliance analysis, priority diagnostics, Python/pandas, Snowflake SQL and DAX measures.
+- [Retail Analytics](projects/retail-analytics/README.md) — synthetic retail transactions, category revenue/margin findings, returns handling, Python/pandas and Snowflake SQL.
 - [Cloud Data & BI](projects/cloud-data-bi/README.md) — S3-to-Snowflake reference architecture, mapping, sample input, validation SQL and operational runbook.
 - [Business Analysis](projects/business-analysis/README.md) — requirement lifecycle, KPI definition, source mapping and UAT examples.
 - [SQL Analytics](projects/sql-analytics/README.md) — query patterns for joins, windows, deduplication, reconciliation and performance analysis.
 - [Python Analytics](projects/python-analytics/README.md) — runnable pandas analysis with unit tests and verified sample outputs.
 
-## What is actually included
+## Evidence and implementation status
 
-| Capability | Repository evidence | Status |
+| Capability | Included evidence | Honest status |
 |---|---|---|
-| SQL analytics | Snowflake SQL scripts, query patterns and synthetic data | Source files included; validate in Snowflake before production use |
-| Power BI | DAX measures and a detailed build guide | No native PBIX file is included |
+| SQL | Snowflake analysis, transformations, validation and query patterns | Source files included; live warehouse execution is not claimed |
+| Power BI | DAX measure files and dashboard build guides | DAX source included; no native PBIX dashboard is included |
 | Tableau | Calculated-field and dashboard build guide | No native TWB/TWBX workbook is included |
-| Python | Runnable pandas script and automated tests | Included; tests run in GitHub Actions |
-| Business analysis | Requirements, business rules, mapping and UAT examples | Documentation/template artefacts included |
-| AWS S3 + Snowflake | Architecture, DDL, transformations, quality checks and runbook | Reference design; no live cloud deployment is claimed |
-| AI-assisted analytics | Use-case register and review guardrails | Concept and evaluation guidance, not a deployed AI product |
+| Python | pandas analysis scripts, sample CSVs and automated tests | Runnable code included; test coverage varies by project |
+| Business analysis | Requirements, business rules, source mapping and UAT examples | Documentation and template artefacts |
+| AWS S3 + Snowflake | Architecture, DDL, load example, transformations, checks and runbook | Reference design; no live cloud deployment is claimed |
+| SLA operations | Ticket-level sample, SLA logic, priority analysis and DAX | Synthetic case study; targets are illustrative |
+| Retail analytics | Transaction sample, return/discount rules and category analysis | Synthetic case study; limited sample size |
 
 ## Additional domain briefs
 
-The following folders contain business-question and KPI-design briefs. They are not presented as fully implemented dashboards or end-to-end projects:
-
-- [Retail analytics](projects/retail-analytics/README.md)
+These folders contain business-question and KPI-design briefs, not complete end-to-end implementations:
 - [Healthcare operations analytics](projects/healthcare-analytics/README.md)
 - [Supply chain analytics](projects/supply-chain-analytics/README.md)
 - [Finance & MIS](projects/finance-mis/README.md)
@@ -39,39 +40,26 @@ The following folders contain business-question and KPI-design briefs. They are 
 
 ## Browser dashboard demo
 
-The [dashboard HTML source](dashboard-demo.html) reads the committed synthetic CSV files and calculates the KPIs in the browser. To run it locally from the repository root, start a static server with `python -m http.server 8000` and open `http://localhost:8000/dashboard-demo.html`. Opening the HTML directly with `file://` will block its CSV fetch. GitHub Pages is not enabled for this repository, so no public hosted dashboard URL is claimed.
+The [dashboard HTML source](dashboard-demo.html) reads committed synthetic CSV files and calculates KPIs in the browser. To run it locally from the repository root, start a static server with python -m http.server 8000 and open http://localhost:8000/dashboard-demo.html. Opening the HTML directly with file:// blocks its CSV fetch. GitHub Pages is not enabled, so no public hosted dashboard URL is claimed.
 
 ## Reproducibility
 
-Install dependencies and run the Python example:
+Install dependencies and run:
+    python -m pip install -r requirements.txt
+    python projects/python-analytics/analyze_sales.py
+    python projects/sla-operations-analytics/analyze_sla.py
+    python projects/retail-analytics/analyze_retail.py
+    python -m unittest discover -s tests -v
 
-```bash
-python -m pip install -r requirements.txt
-python projects/python-analytics/analyze_sales.py
-python -m unittest discover -s tests -v
-```
+The GitHub Actions workflow currently runs the repository's established Python sales tests and link checks. The new SLA and retail scripts should also be run locally as shown above; they are not yet included in that automated test suite.
 
-The GitHub Actions workflow repeats these checks on pushes and pull requests to `main`.
+## Portfolio integrity
 
-## Delivery playbooks
+- All sample datasets are synthetic and clearly labelled.
+- No employer, customer or production data is represented.
+- Sample calculations are not professional achievements or claimed business impact.
+- A source SQL file, DAX measure, design guide, screenshot and deployed dashboard are different evidence levels; the repository labels them separately.
+- No currency is inferred where the sample data does not define one.
+- No credentials or production secrets are stored in this repository.
 
-- [Portfolio skills and evidence map](docs/portfolio-skills-matrix.md)
-- [Data governance and quality playbook](docs/data-governance-and-quality.md)
-- [End-to-end analytics delivery playbook](docs/end-to-end-delivery-playbook.md)
-- [Portfolio integrity and review notes](docs/portfolio-integrity-and-review.md)
-
-## Data integrity and professional transparency
-
-- Synthetic and illustrative data is labelled as such.
-- No employer, customer, patient or production data is represented.
-- Documentation, sample code, a reference design and a deployed product are different levels of evidence; this repository labels them separately.
-- No professional experience, certification, business impact or production deployment is claimed by virtue of these portfolio exercises.
-- Native BI project files are not claimed where they are not present.
-- Currency, timezone, KPI definitions and source assumptions must be agreed before real-world use.
-
-## Contact
-
-GitHub: [github.com/budidha432-web](https://github.com/budidha432-web)
-
----
-*MetricHarbor is the portfolio project name. The repository demonstrates sample work and learning artefacts; it is not a claim of commercial client delivery.*
+See [portfolio integrity and review notes](docs/portfolio-integrity-and-review.md) and [portfolio skills matrix](docs/portfolio-skills-matrix.md).
