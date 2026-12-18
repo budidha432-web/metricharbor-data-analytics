@@ -37,6 +37,10 @@ The following folders contain business-question and KPI-design briefs. They are 
 - [Marketing analytics](projects/marketing-analytics/README.md)
 - [AI-assisted analytics](projects/ai-analytics/README.md)
 
+## Browser dashboard demo
+
+The [dashboard HTML source](dashboard-demo.html) reads the committed synthetic CSV files and calculates the KPIs in the browser. To run it locally from the repository root, start a static server with `python -m http.server 8000` and open `http://localhost:8000/dashboard-demo.html`. Opening the HTML directly with `file://` will block its CSV fetch. GitHub Pages is not enabled for this repository, so no public hosted dashboard URL is claimed.
+
 ## Reproducibility
 
 Install dependencies and run the Python example:
