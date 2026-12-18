@@ -1,0 +1,13 @@
+transaction_id,order_date,region,category,product,quantity,unit_price,unit_cost,discount_amount,is_returned
+R001,2026-10-01,North,Electronics,Laptop,1,800,600,20,0
+R002,2026-10-01,North,Electronics,Headphones,3,80,35,10,0
+R003,2026-10-02,North,Home,Chair,2,120,65,0,0
+R004,2026-10-02,South,Electronics,Laptop,1,800,600,0,0
+R005,2026-10-03,South,Home,Lamp,4,45,18,10,0
+R006,2026-10-03,South,Home,Chair,1,120,65,5,1
+R007,2026-10-04,East,Electronics,Headphones,5,80,35,0,0
+R008,2026-10-04,East,Home,Lamp,3,45,18,5,0
+R009,2026-10-05,East,Electronics,Laptop,1,800,600,50,0
+R010,2026-10-05,West,Home,Chair,3,120,65,15,0
+R011,2026-10-06,West,Electronics,Headphones,2,80,35,0,0
+R012,2026-10-06,West,Home,Lamp,2,45,18,0,0
