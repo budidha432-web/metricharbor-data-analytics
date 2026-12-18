@@ -1,44 +1,56 @@
 # Retail Analytics | Store, Product & Customer Performance
 
-## Business objective
-Understand sales trends, product mix, store performance, promotion effectiveness and repeat customer behavior.
+**Project type:** Reproducible synthetic retail sales case study  
+**Business problem:** Retail managers need to compare product-category revenue and margin, understand regional contribution, and account for returns and discounts consistently.
 
-## Questions answered
-Which stores/categories contribute most to revenue and margin? Are growth and margin moving together? Which products are slow-moving or out of stock? Do promotions lift sales without destroying margin? What share of customers return?
+> **Data notice:** The included 12-row transaction sample is synthetic and illustrative. It is not customer, employer or production data. Amounts are sample units; currency is unspecified.
 
-## KPI contract
+## Dataset and grain
+
+[Sample retail sales CSV](sample_retail_sales.csv) — one row per transaction line, with date, region, category, product, quantity, unit price, unit cost, discount and return flag.
+
+**Business rules**
+- Net sales = quantity × unit price − discount; returned lines contribute zero.
+- Gross profit = quantity × (unit price − unit cost) − discount; returned lines contribute zero.
+- Net units exclude returned lines.
+- Category and region summaries are calculated after line-level return/discount handling.
+
+## Three findings from the included sample
+
+Calculated from the committed CSV using the Python analysis:
+
+1. **Electronics leads revenue:** 3,120 sample units, approximately 76.2% of total net sales (4,095).
+2. **Home has the stronger category margin:** 488 gross profit on 975 net sales, approximately 50.05%, compared with Electronics at approximately 31.09%.
+3. **Returns affect reported volume:** one of 12 transaction lines is flagged as returned; net units are 27 and gross profit is 1,458 after applying the return rule.
+
+These findings describe only this small synthetic sample. They are not market insights or evidence of commercial impact.
+
+## KPI definitions
+
 | KPI | Definition |
 |---|---|
-| Net sales | Gross line amount less discounts and returns |
-| Gross margin | Net sales less cost of goods sold |
-| Gross margin % | Gross margin / net sales |
-| Units sold | Sum of net units after returns |
-| Average basket value | Net sales / distinct baskets |
-| Sell-through % | Units sold / (units sold + ending inventory), if approved |
-| Stockout rate | Out-of-stock store-product-days / eligible store-product-days |
-| Repeat customer rate | Customers with 2+ qualifying purchases / purchasing customers |
+| Net sales | Sales after line discounts and returns |
+| Gross profit | Net sales less cost of goods sold |
+| Gross margin % | Gross profit / net sales |
+| Net units | Units excluding returned lines |
+| Category contribution % | Category net sales / total net sales |
 
-## Model
-Star schema: FactSales, FactInventory, DimDate, DimStore, DimProduct, DimCustomer and DimPromotion. Define grain before joining facts; aggregate facts independently to avoid fanout.
+## Project artefacts
 
-## Dashboard pages
-1. Executive overview: sales, margin, growth, target attainment.
-2. Store comparison: ranking and same-store trend.
-3. Product/category: mix, margin, returns and slow movers.
-4. Inventory: stockout, days of cover and replenishment risk.
-5. Promotion: pre/post comparison and margin impact.
+- [Synthetic dataset](sample_retail_sales.csv)
+- [Python / pandas analysis](analyze_retail.py)
+- [Snowflake SQL category analysis](retail_analysis.sql)
 
-## SQL pattern
-```sql
-SELECT d.month_start, s.store_region, p.category,
-       SUM(f.net_sales) AS net_sales,
-       SUM(f.net_sales - f.unit_cost * f.net_units) AS gross_margin,
-       COUNT(DISTINCT f.order_id) AS orders
-FROM fact_sales f
-JOIN dim_date d ON f.date_key=d.date_key
-JOIN dim_store s ON f.store_key=s.store_key
-JOIN dim_product p ON f.product_key=p.product_key
-GROUP BY 1,2,3;
-```
+## Dashboard design
 
-Validate return sign conventions, basket grain, inventory snapshot timing, promotion attribution and comparable-store definitions. Synthetic examples only.
+An executive page should show net sales, gross profit, gross margin and net units; category revenue/margin comparison; regional sales contribution; and transaction detail. A second page can add product ranking and return analysis.
+
+## Run locally
+
+From the repository root:
+    python -m pip install -r requirements.txt
+    python projects/retail-analytics/analyze_retail.py
+
+## Limitations
+
+The dataset is intentionally small and has no customer, inventory, promotion, store-cost or target tables. It cannot support repeat-customer, stockout, sell-through, promotion-lift or same-store-sales claims. SQL is a Snowflake example and has not been executed in a live warehouse. No native PBIX/TWBX dashboard is included.
