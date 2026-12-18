@@ -65,7 +65,7 @@ These results are calculated from the included synthetic files; amounts are samp
 - [Tableau build guide](tableau_guide.md)
 - [Data dictionary](data_dictionary.md)
 
-## Dashboard design
+## Visual preview\n\n![Sales performance sample dashboard preview](assets/sales-preview.svg)\n\nThis is a generated visual summary of synthetic calculations, not a screenshot of a native Power BI report.\n\n## Dashboard design
 
 **Page 1 — Executive overview:** Net Sales, Gross Profit, Gross Margin %, Order Count, AOV and Target Attainment; monthly sales trend and target comparison; region and category contribution.
 
