@@ -1,52 +1,61 @@
 # Sales Performance & Business Intelligence
 
-**Project type:** End-to-end BI case study  
+**Project type:** Reproducible synthetic BI case study  
 **Business question:** What is driving sales, profitability and target performance across regions and product categories?
 
 ## 1. Business context
 
-A fictional multi-region retailer wants a reliable view of sales performance. Business leaders need to identify growth drivers, margin pressure and underperforming regions, then decide where to focus commercial action.
+A fictional multi-region retailer needs a reliable view of sales performance to identify growth drivers, margin pressure and regional target gaps.
 
-**Dataset:** Synthetic demonstration records only. This is not employer or production data.
+**Data integrity:** The sales and target CSVs are synthetic. They are not employer, client or production data. Currency is intentionally unspecified; amounts are sample units.
 
 ## 2. Business requirements
 
-- Provide monthly revenue, gross profit and gross margin.
-- Compare actual revenue against monthly targets.
+- Report monthly net sales, gross profit and gross margin.
+- Compare actual sales against monthly regional targets.
 - Compare regions and product categories.
-- Identify the best and weakest products by revenue and margin.
-- Track order volume and average order value.
+- Identify product revenue and margin patterns.
+- Track active order volume and average order value.
 - Surface data-quality issues before publishing metrics.
 
-## 3. KPI definitions
-
-| KPI | Definition |
-|---|---|
-| Gross sales | Sum of quantity × unit price before discounts |
-| Net sales | Gross sales − discount amount; returned orders excluded from this demo |
-| Gross profit | Net sales − quantity × unit cost |
-| Gross margin % | Gross profit ÷ net sales |
-| Orders | Distinct count of order IDs |
-| Average order value | Net sales ÷ distinct orders |
-| Target attainment % | Net sales ÷ sales target |
-| Variance to target | Net sales − sales target |
-
-**Important modelling rule:** The sample file has one row per order line. Count distinct orders, not rows, when calculating order volume.
-
-## 4. Data model
+## 3. Dataset grain and business rules
 
 - `sample_sales.csv`: one row per order line.
-- `sales_targets.csv`: one row per month and region.
-- Join the target table to a shared Month and Region reporting grain; do not join monthly targets directly to order lines without controlling for duplication.
-- Recommended star schema: FactSales, FactSalesTargets, DimDate, DimRegion, DimProduct.
+- `sales_targets.csv`: one row per calendar month + region.
+- Net sales = quantity × unit price − line discount; returned lines contribute zero.
+- Gross profit = quantity × (unit price − unit cost) − line discount; returned lines contribute zero.
+- Active orders = distinct orders with at least one non-returned line.
+- Average order value = net sales ÷ active orders.
+- Target attainment = net sales ÷ target at month + region grain.
+- Aggregate sales to month + region before joining monthly targets; never repeat a monthly target across order lines.
+- A product filter must not compare a product subset of sales to the full regional target.
 
 See [data dictionary](data_dictionary.md).
 
-## 5. Project files
+## 4. Reproducible sample results
+
+The Python implementation and automated tests calculate the following from the committed synthetic CSVs:
+
+| Measure | Result |
+|---|---:|
+| Source order lines | 24 |
+| Accepted / rejected lines | 24 / 0 |
+| Returned order lines | 1 |
+| Active orders | 22 |
+| Net sales | 91,700.00 |
+| Gross profit | 35,720.00 |
+| Gross margin | 38.95% |
+| Average order value | 4,168.18 |
+| Sum of monthly regional targets | 48,500.00 |
+| Overall target attainment | 189.07% |
+
+These are calculated outputs from the included sample, not market benchmarks or claims of business impact. Reproduce them using the [Python analysis](../python-analytics/README.md).
+
+## 5. Project artefacts
 
 - [Synthetic sales data](sample_sales.csv)
 - [Monthly regional targets](sales_targets.csv)
-- [SQL analysis and validation](sales_analysis.sql)
+- [Snowflake SQL analysis and validation](sales_analysis.sql)
 - [Power BI DAX measures](powerbi_dax_measures.dax)
 - [Power BI build guide](powerbi_guide.md)
 - [Tableau build guide](tableau_guide.md)
@@ -55,43 +64,35 @@ See [data dictionary](data_dictionary.md).
 ## 6. Dashboard design
 
 **Page 1 — Executive overview**
-- Net sales, gross profit, gross margin, orders, AOV and target attainment.
+- Net Sales, Gross Profit, Gross Margin %, Order Count, AOV and Target Attainment.
 - Monthly sales trend and target comparison.
 - Region and category contribution.
 
 **Page 2 — Regional performance**
 - Sales and margin by region.
-- Actual versus target.
+- Actual versus target at month + region grain.
 - Monthly regional trend and variance.
 
 **Page 3 — Product performance**
 - Category and product ranking.
 - Sales versus gross margin scatter plot.
-- Products with high sales but weak margin.
+- Products with high sales but weaker margin.
 
-## 7. Analysis approach
+## 7. Analysis and QA approach
 
-1. Profile the source data and validate row grain.
-2. Check null keys, invalid quantities, negative prices and duplicate line IDs.
-3. Calculate sales and profit at order-line level.
-4. Aggregate to month and region before comparing to monthly targets.
-5. Build a semantic model with reusable measures.
-6. Validate dashboard totals against SQL outputs.
-7. Explain the business implication of each finding.
+1. Profile source row count, key uniqueness, nulls and numeric ranges.
+2. Validate the one-row-per-order-line grain.
+3. Apply return and discount rules consistently.
+4. Calculate line-level sales and profit before aggregation.
+5. Aggregate actuals to month + region before target comparison.
+6. Reconcile SQL, Python and BI outputs using identical filters.
+7. Test missing, duplicate, invalid, zero and boundary values.
 
-## 8. Recommendations framework
+## 8. Implementation status and limitations
 
-Use the completed dashboard to identify:
-- Regions below target for multiple periods.
-- Categories contributing revenue but eroding margin.
-- Products with high sales and low profitability.
-- Changes in order volume and average order value.
-
-Recommendations must be based on the actual calculated results, not assumed in advance.
-
-## 9. Limitations and integrity
-
-- All records and targets are fictional and created for portfolio practice.
-- The dataset is small and is not suitable for forecasting or statistical claims.
-- The project documents a reproducible demonstration workflow, not a production deployment.
-- Power BI and Tableau implementation guides are supplied; native PBIX and Tableau workbook files are not included yet.
+- Python analysis and unit tests are runnable and included.
+- SQL scripts are written for Snowflake but have not been executed against a live Snowflake account in this repository.
+- DAX measures and build instructions are included; a native PBIX is not included.
+- Tableau calculations and build instructions are included; a native TWB/TWBX is not included.
+- The small synthetic dataset is for demonstrating logic, not forecasting or statistical inference.
+- Recommendations must be derived from validated results, not assumed in advance.
